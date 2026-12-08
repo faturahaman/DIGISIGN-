@@ -33,10 +33,10 @@ export function PortfolioSection() {
   };
 
   return (
-    <section id="projects" className="py-20 sm:py-24 bg-white border-t border-[#ECEEF1]">
+    <section id="projects" className="py-16 sm:py-24 bg-white border-t border-[#ECEEF1]">
       <div className="container-arvion">
         {/* Section Header matching Reference Photo 2 */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12">
           <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight">
               {copy.title}
@@ -56,7 +56,7 @@ export function PortfolioSection() {
         </div>
 
         {/* 4-Card Horizontal Grid matching Reference Photo 2 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {/* Card 1: FinTrack Dashboard */}
           <div className="bg-white rounded-2xl border border-[#ECEEF1] p-4 flex flex-col justify-between hover:border-[#F47721]/40 hover:shadow-lg transition-all duration-300 group">
             {/* Visual Thumbnail: Dark Dashboard Browser Bar */}

@@ -101,6 +101,7 @@
     font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: -0.03em;
     color: #171A22;
+    text-wrap: balance;
   }
   ::selection {
     background: #F47721;
@@ -271,6 +272,15 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #F47721;
+}
+
+/* Hide scrollbar for horizontal pill rows on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Reduced Motion Respect */

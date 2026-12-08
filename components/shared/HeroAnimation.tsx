@@ -25,22 +25,22 @@ export function HeroAnimation() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-[620px] mx-auto aspect-[1.25/1] flex items-center justify-center select-none">
+    <div className="relative w-full max-w-[620px] mx-auto aspect-[1.15/1] sm:aspect-[1.25/1] flex items-center justify-center select-none">
       {/* ────────────────────────────────────────────────────────────────────────
           BACKGROUND CONCENTRIC ORBIT RINGS & ORNAMENTS (Exact to reference image)
       ──────────────────────────────────────────────────────────────────────── */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
         {/* Outer orbital ellipse */}
-        <div className="absolute w-[520px] h-[400px] rounded-[50%] border border-[#FCD9BD]/50" />
+        <div className="absolute w-[300px] h-[240px] sm:w-[520px] sm:h-[400px] rounded-[50%] border border-[#FCD9BD]/50" />
 
         {/* Middle orbital ellipse */}
-        <div className="absolute w-[420px] h-[330px] rounded-[50%] border border-[#FCD9BD]/70" />
+        <div className="absolute w-[250px] h-[200px] sm:w-[420px] sm:h-[330px] rounded-[50%] border border-[#FCD9BD]/70" />
 
         {/* Inner orbital ellipse */}
-        <div className="absolute w-[300px] h-[240px] rounded-[50%] border border-[#FCD9BD]/80" />
+        <div className="absolute w-[200px] h-[160px] sm:w-[300px] sm:h-[240px] rounded-[50%] border border-[#FCD9BD]/80" />
 
         {/* Soft radial peach warmth in center */}
-        <div className="absolute w-[260px] h-[200px] bg-gradient-to-tr from-[#FFEBDC]/80 via-[#FFF4EB]/40 to-transparent rounded-full blur-2xl" />
+        <div className="absolute w-[200px] h-[160px] sm:w-[260px] sm:h-[200px] bg-gradient-to-tr from-[#FFEBDC]/80 via-[#FFF4EB]/40 to-transparent rounded-full blur-2xl" />
 
         {/* Curved swoosh line crossing the orbit */}
         <svg
@@ -56,26 +56,26 @@ export function HeroAnimation() {
         </svg>
 
         {/* Left Orbit Ring Dot (Orange with outer ring as in image) */}
-        <div className="absolute left-6 sm:left-12 top-1/2 -translate-y-1/2 flex items-center justify-center">
+        <div className="absolute left-2 sm:left-12 top-1/2 -translate-y-1/2 flex items-center justify-center">
           <div className="w-4 h-4 rounded-full border border-[#F47721] flex items-center justify-center">
             <div className="w-2 h-2 rounded-full bg-[#F47721]" />
           </div>
         </div>
 
         {/* Right Orbit Ring Dot (Small dark dot with outer ring) */}
-        <div className="absolute right-12 sm:right-16 top-[58%] flex items-center justify-center">
+        <div className="absolute right-4 sm:right-16 top-[58%] flex items-center justify-center">
           <div className="w-3.5 h-3.5 rounded-full border border-slate-300 flex items-center justify-center">
             <div className="w-1.5 h-1.5 rounded-full bg-[#171A22]" />
           </div>
         </div>
 
         {/* 8-point Asterisk Star (Top Right) */}
-        <div className="absolute top-6 right-10 sm:right-16 text-[#F47721]/80 text-2xl font-light">
+        <div className="absolute top-2 right-4 sm:top-6 sm:right-16 text-[#F47721]/80 text-xl sm:text-2xl font-light">
           ✻
         </div>
 
         {/* 4-point Diamond Star (Bottom Left) */}
-        <div className="absolute bottom-10 left-6 sm:left-10 text-[#F47721] text-lg font-bold">
+        <div className="absolute bottom-6 left-2 sm:bottom-10 sm:left-10 text-[#F47721] text-base sm:text-lg font-bold">
           ✦
         </div>
       </div>
@@ -97,9 +97,9 @@ export function HeroAnimation() {
           className="relative flex flex-col items-center transform -rotate-1"
         >
           {/* Laptop Screen Bezel */}
-          <div className="relative w-[280px] sm:w-[350px] md:w-[380px] h-[190px] sm:h-[230px] md:h-[250px] bg-[#1E232D] rounded-[24px] sm:rounded-[28px] p-2.5 sm:p-3 shadow-2xl border-[3px] border-[#171A22] flex flex-col justify-between">
+          <div className="relative w-[250px] sm:w-[350px] md:w-[380px] h-[172px] sm:h-[230px] md:h-[250px] bg-[#1E232D] rounded-[20px] sm:rounded-[28px] p-2 sm:p-3 shadow-2xl border-[3px] border-[#171A22] flex flex-col justify-between">
             {/* Screen Inner Display Frame (White/Cream border then Peach/Warm screen) */}
-            <div className="relative w-full h-full bg-gradient-to-b from-[#FFF5EC] to-[#FFE9D9] rounded-[18px] sm:rounded-[22px] overflow-hidden p-3.5 sm:p-4 flex flex-col justify-between border-2 border-white shadow-inner">
+            <div className="relative w-full h-full bg-gradient-to-b from-[#FFF5EC] to-[#FFE9D9] rounded-[14px] sm:rounded-[22px] overflow-hidden p-2.5 sm:p-4 flex flex-col justify-between border-2 border-white shadow-inner">
               
               {/* Screen Top Header: Window Controls & Mini Tab */}
               <div className="flex items-center justify-between pb-2 border-b border-[#FFE0C9]/80">
@@ -116,7 +116,7 @@ export function HeroAnimation() {
               </div>
 
               {/* Code Screen Body with Dynamic Typing Effect */}
-              <div className="my-auto font-mono text-[9.5px] sm:text-[11.5px] leading-[1.65] text-[#171A22] pl-1">
+              <div className="my-auto font-mono text-[8px] sm:text-[11.5px] leading-[1.65] text-[#171A22] pl-0.5 sm:pl-1">
                 {CODE_LINES.map((line, idx) => {
                   const isVisible = idx <= activeLine;
                   return (
@@ -154,15 +154,15 @@ export function HeroAnimation() {
           </div>
 
           {/* Laptop Bottom Base (Perspective wedge matching reference image) */}
-          <div className="relative -mt-1 w-[290px] sm:w-[365px] md:w-[395px] h-[14px] sm:h-[18px] bg-[#64748B] rounded-b-xl shadow-md border-t border-slate-400/80 flex items-center justify-center transform -skew-x-12">
+          <div className="relative -mt-1 w-[258px] sm:w-[365px] md:w-[395px] h-[12px] sm:h-[18px] bg-[#64748B] rounded-b-xl shadow-md border-t border-slate-400/80 flex items-center justify-center transform -skew-x-12">
             <div className="w-14 h-1 bg-slate-400 rounded-full opacity-60" />
           </div>
 
           {/* Warm Peach Ground Shadow Ellipse (as in reference image) */}
-          <div className="absolute -bottom-4 w-[280px] sm:w-[360px] h-3 bg-gradient-to-r from-transparent via-[#E89D71]/50 to-transparent rounded-[100%] blur-sm pointer-events-none" />
+          <div className="absolute -bottom-4 w-[240px] sm:w-[360px] h-3 bg-gradient-to-r from-transparent via-[#E89D71]/50 to-transparent rounded-[100%] blur-sm pointer-events-none" />
 
           {/* Two Orange Leaves Accent at Bottom Right of Laptop (as in reference image) */}
-          <div className="absolute -bottom-3 right-6 sm:right-8 flex items-center gap-1 z-10 pointer-events-none">
+          <div className="absolute -bottom-3 right-4 sm:right-8 flex items-center gap-1 z-10 pointer-events-none">
             {/* Wooden/cream block base */}
             <div className="w-6 h-1.5 bg-[#D4A373] rounded-xs" />
             {/* Leaf 1 */}
@@ -186,17 +186,17 @@ export function HeroAnimation() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute -top-3 sm:top-2 -left-2 sm:left-0 z-30 bg-white/95 backdrop-blur-md px-4 sm:px-5 py-3 rounded-2xl border border-[#ECEEF1] shadow-xl shadow-orange-500/5 flex items-start gap-3"
+          className="absolute -top-2 sm:top-2 -left-1 sm:left-0 z-30 bg-white/95 backdrop-blur-md px-3 sm:px-5 py-2 sm:py-3 rounded-2xl border border-[#ECEEF1] shadow-xl shadow-orange-500/5 flex items-start gap-2 sm:gap-3 max-w-[170px] sm:max-w-none"
         >
           {/* Rounded soft orange icon box */}
-          <div className="w-6 h-6 rounded-lg bg-[#FFF3E9] text-[#F47721] flex items-center justify-center text-sm font-bold mt-0.5">
+          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-[#FFF3E9] text-[#F47721] flex items-center justify-center text-xs sm:text-sm font-bold mt-0.5 shrink-0">
             ✦
           </div>
           <div>
-            <div className="text-xs sm:text-sm font-bold text-[#171A22] tracking-tight">
+            <div className="text-[11px] sm:text-sm font-bold text-[#171A22] tracking-tight leading-snug">
               Creative thinking
             </div>
-            <div className="text-[11px] text-[#707581] mt-0.5">
+            <div className="text-[10px] sm:text-[11px] text-[#707581] mt-0.5">
               Ideas with purpose
             </div>
           </div>
@@ -213,17 +213,17 @@ export function HeroAnimation() {
             ease: "easeInOut",
             delay: 0.3,
           }}
-          className="absolute -bottom-4 sm:bottom-0 -right-2 sm:right-0 z-30 bg-white/95 backdrop-blur-md px-4 sm:px-5 py-3 rounded-2xl border border-[#ECEEF1] shadow-xl shadow-orange-500/5 flex items-start gap-3"
+          className="absolute -bottom-3 sm:bottom-0 -right-1 sm:right-0 z-30 bg-white/95 backdrop-blur-md px-3 sm:px-5 py-2 sm:py-3 rounded-2xl border border-[#ECEEF1] shadow-xl shadow-orange-500/5 flex items-start gap-2 sm:gap-3 max-w-[170px] sm:max-w-none"
         >
           {/* Rounded soft orange icon box */}
-          <div className="w-6 h-6 rounded-lg bg-[#FFF3E9] text-[#F47721] flex items-center justify-center text-sm font-bold mt-0.5">
-            <ArrowUpRight className="w-4 h-4" />
+          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-[#FFF3E9] text-[#F47721] flex items-center justify-center text-xs sm:text-sm font-bold mt-0.5 shrink-0">
+            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
           <div>
-            <div className="text-xs sm:text-sm font-bold text-[#171A22] tracking-tight">
+            <div className="text-[11px] sm:text-sm font-bold text-[#171A22] tracking-tight leading-snug">
               Digital solutions
             </div>
-            <div className="text-[11px] text-[#707581] mt-0.5">
+            <div className="text-[10px] sm:text-[11px] text-[#707581] mt-0.5">
               Built to make an impact
             </div>
           </div>

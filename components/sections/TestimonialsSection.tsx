@@ -39,21 +39,21 @@ export function TestimonialsSection() {
   const heading =
     lang === "id" ? "Kata Baik, Hasil Nyata" : "Kind Words, Real Results";
   return (
-    <section id="testimonials" className="py-20 sm:py-24 bg-white border-t border-[#ECEEF1]">
+    <section id="testimonials" className="py-16 sm:py-24 bg-white border-t border-[#ECEEF1]">
       <div className="container-arvion">
         {/* Section Header matching Reference Photo 4 */}
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight">
             {heading}
           </h2>
         </div>
 
         {/* 3-Card Grid matching Reference Photo 4 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {TESTIMONIALS.map((item, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl border border-[#ECEEF1] p-7 sm:p-8 flex flex-col justify-between hover:border-[#F47721]/30 hover:shadow-md transition-all duration-300"
+              className="bg-white rounded-2xl border border-[#ECEEF1] p-6 sm:p-8 flex flex-col justify-between hover:border-[#F47721]/30 hover:shadow-md transition-all duration-300"
             >
               <div>
                 {/* Orange Quotation Mark as in Photo 4 */}

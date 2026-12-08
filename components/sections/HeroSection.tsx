@@ -53,35 +53,35 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 overflow-hidden bg-white"
+      className="relative pt-28 pb-14 sm:pt-40 sm:pb-24 overflow-hidden bg-white"
     >
       <div className="container-arvion">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Hero Content & CTAs (as in Reference Photo 1) */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             {/* Small Pill Badge */}
-            <div className="mb-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF3E9] border border-[#FFE2CC] text-[#F47721] text-xs font-bold tracking-widest uppercase">
+            <div className="mb-5 sm:mb-6 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 rounded-full bg-[#FFF3E9] border border-[#FFE2CC] text-[#F47721] text-[10px] sm:text-xs font-bold tracking-[0.14em] sm:tracking-widest uppercase">
               <span className="w-2 h-2 rounded-full bg-[#F47721]" />
               <span>{copy.badge}</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-5xl sm:text-6xl lg:text-[4.25rem] font-extrabold text-[#171A22] tracking-tight leading-[1.06] mb-5">
+            <h1 className="text-[clamp(2.25rem,10.5vw,4.25rem)] font-extrabold text-[#171A22] tracking-tight leading-[1.08] mb-4 sm:mb-5">
               {title}
             </h1>
 
             {/* Subtitle */}
-            <p className="text-sm font-bold tracking-[0.16em] text-[#171A22] uppercase mb-4">
+            <p className="text-xs sm:text-sm font-bold tracking-[0.12em] sm:tracking-[0.16em] text-[#171A22] uppercase mb-4">
               {copy.subtitle}
             </p>
 
             {/* Description */}
-            <p className="text-base sm:text-lg text-[#707581] leading-relaxed max-w-xl mb-9">
+            <p className="text-sm sm:text-lg text-[#707581] leading-relaxed max-w-xl mb-8 sm:mb-9">
               {copy.description}
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-12">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto mb-10 sm:mb-12">
               <button
                 onClick={() => handleScrollTo("projects")}
                 className="inline-flex items-center justify-center gap-2 bg-[#F47721] hover:bg-[#e06512] text-white font-bold text-sm sm:text-base py-3 px-6 rounded-xl transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
@@ -100,13 +100,13 @@ export function HeroSection() {
             </div>
 
             {/* Statistics Row */}
-            <div className="w-full pt-8 border-t border-[#ECEEF1] grid grid-cols-3 gap-6 max-w-lg">
+            <div className="w-full pt-7 sm:pt-8 border-t border-[#ECEEF1] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
               {HERO_STATS.map((stat, idx) => (
                 <div key={idx} className="flex flex-col">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#171A22] tracking-tight">
+                  <span className="text-2xl min-[380px]:text-3xl sm:text-4xl font-extrabold text-[#171A22] tracking-tight">
                     {stat.value}
                   </span>
-                  <span className="text-xs sm:text-sm text-[#707581] font-medium mt-1">
+                  <span className="text-[11px] sm:text-sm text-[#707581] font-medium mt-1 leading-snug">
                     {stats[idx] ?? stat.label}
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export function HeroSection() {
           </div>
 
           {/* Right Column: Visual Mockup matching Reference Photo 1 */}
-          <div className="lg:col-span-5 flex items-center justify-center">
+          <div className="lg:col-span-5 flex items-center justify-center w-full">
             <HeroAnimation />
           </div>
         </div>

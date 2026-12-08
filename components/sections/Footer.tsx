@@ -33,24 +33,24 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#171A22] text-white pt-20 pb-12 border-t border-slate-800">
+    <footer className="bg-[#171A22] text-white pt-14 sm:pt-20 pb-10 sm:pb-12 border-t border-slate-800">
       <div className="container-arvion">
         {/* 4-Column Layout matching Reference Photo 7 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-16 border-b border-slate-800/80">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 lg:gap-8 pb-12 sm:pb-16 border-b border-slate-800/80">
           {/* Column 1: Brand Logo & Description */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <a
               href="#home"
               onClick={(e) => handleScrollTo(e, "home")}
               className="inline-block mb-5"
             >
-              <div className="h-12 sm:h-14 w-auto flex items-center">
+              <div className="h-11 sm:h-14 w-auto flex items-center">
                 <Image
                   src={SITE_BRAND.logoUrl}
                   alt="Arvion Creative"
                   width={210}
                   height={52}
-                  className="h-12 sm:h-14 w-auto object-contain brightness-0 invert"
+                  className="h-11 sm:h-14 w-auto object-contain brightness-0 invert"
                 />
               </div>
             </a>
@@ -62,7 +62,7 @@ export function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="text-sm font-bold text-white mb-5 tracking-tight">
               {lang === "id" ? "Tautan Cepat" : "Quick Links"}
             </h4>
@@ -88,7 +88,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: What We Do */}
-          <div className="lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <h4 className="text-sm font-bold text-white mb-5 tracking-tight">
               {lang === "id" ? "Yang Kami Kerjakan" : "What We Do"}
             </h4>
@@ -114,7 +114,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Stay Connected / Newsletter Capsule Form */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h4 className="text-sm font-bold text-white mb-5 tracking-tight">
               {lang === "id" ? "Tetap Terhubung" : "Stay Connected"}
             </h4>
@@ -136,7 +136,7 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={lang === "id" ? "Alamat email Anda" : "Your email address"}
-                  className="w-full bg-white text-[#171A22] placeholder-slate-400 text-xs sm:text-sm pl-4 pr-12 py-3 rounded-xl focus:outline-hidden"
+                  className="w-full bg-white text-[#171A22] placeholder-slate-400 text-sm pl-4 pr-14 py-3 rounded-xl focus:outline-hidden"
                   required
                 />
                 <button
@@ -152,7 +152,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Tagline matching Reference Photo 7 */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-xs text-slate-500 gap-3 sm:gap-4">
           <p>© 2026 Arvion Creative. {lang === "id" ? "Hak cipta dilindungi." : "All rights reserved."}</p>
           <p>{lang === "id" ? "Dibuat dengan niat & kreativitas." : "Made with intention & creativity."}</p>
         </div>

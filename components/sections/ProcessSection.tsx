@@ -51,10 +51,10 @@ export function ProcessSection() {
           "Testing, optimizing and delivering the final product.",
         ];
   return (
-    <section id="process" className="py-20 sm:py-24 bg-white border-t border-[#ECEEF1]">
+    <section id="process" className="py-16 sm:py-24 bg-white border-t border-[#ECEEF1]">
       <div className="container-arvion">
         {/* Section Header matching Reference Photo 5 */}
-        <div className="mb-14">
+        <div className="mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight mb-3">
             {lang === "id" ? "Bagaimana Kami Mewujudkannya" : "How We Make It Happen"}
           </h2>
@@ -66,7 +66,7 @@ export function ProcessSection() {
         </div>
 
         {/* 4 Steps Horizontal Row matching Reference Photo 5 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-6">
           {PROCESS_STEPS.map((step, index) => {
             const Icon = step.icon;
             return (

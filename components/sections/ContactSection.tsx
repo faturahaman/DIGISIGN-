@@ -94,10 +94,10 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24 bg-white border-t border-[#ECEEF1]">
+    <section id="contact" className="py-16 sm:py-24 bg-white border-t border-[#ECEEF1]">
       <div className="container-arvion">
         {/* Section Header matching Reference Photo 6 */}
-        <div className="mb-14">
+        <div className="mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight mb-3">
             {copy.title}
           </h2>
@@ -106,9 +106,9 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Left Column: 4 Contact Info Items matching Reference Photo 6 */}
-          <div className="lg:col-span-5 space-y-6 pt-2">
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6 pt-0 sm:pt-2">
             {/* Item 1: Email */}
             <div className="flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl border border-[#ECEEF1] bg-white flex items-center justify-center text-[#F47721] shrink-0">
@@ -116,7 +116,7 @@ export function ContactSection() {
               </div>
               <a
                 href={`mailto:${SITE_BRAND.email}`}
-                className="text-sm sm:text-base font-semibold text-[#171A22] hover:text-[#F47721] transition-colors"
+                className="text-sm sm:text-base font-semibold text-[#171A22] hover:text-[#F47721] transition-colors break-all"
               >
                 {SITE_BRAND.email}
               </a>
@@ -142,7 +142,7 @@ export function ContactSection() {
               <div className="w-11 h-11 rounded-xl border border-[#ECEEF1] bg-white flex items-center justify-center text-[#F47721] shrink-0">
                 <Globe className="w-5 h-5" />
               </div>
-              <span className="text-sm sm:text-base font-semibold text-[#171A22]">
+              <span className="text-sm sm:text-base font-semibold text-[#171A22] leading-snug">
                 Indonesia · Working Worldwide
               </span>
             </div>
@@ -152,7 +152,7 @@ export function ContactSection() {
               <div className="w-11 h-11 rounded-xl border border-[#ECEEF1] bg-white flex items-center justify-center text-[#F47721] shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <span className="text-sm sm:text-base font-semibold text-[#171A22]">
+              <span className="text-sm sm:text-base font-semibold text-[#171A22] leading-snug">
                 Available for new projects
               </span>
             </div>
@@ -161,7 +161,7 @@ export function ContactSection() {
           {/* Right Column: Contact Form matching Reference Photo 6 */}
           <div className="lg:col-span-7">
             {isSubmitted ? (
-              <div className="p-8 rounded-2xl border border-[#ECEEF1] bg-white text-center">
+              <div className="p-6 sm:p-8 rounded-2xl border border-[#ECEEF1] bg-white text-center">
                 <div className="w-14 h-14 rounded-full bg-[#FFF3E9] text-[#F47721] flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>

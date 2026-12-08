@@ -54,10 +54,10 @@ export function ServicesSection() {
           "Ideas and direction that move brands forward.",
         ];
   return (
-    <section id="services" className="py-20 sm:py-24 bg-white border-t border-[#ECEEF1]">
+    <section id="services" className="py-16 sm:py-24 bg-white border-t border-[#ECEEF1]">
       <div className="container-arvion">
         {/* Section Header matching Reference Photo 3 */}
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight mb-3">
             {lang === "id" ? "Layanan Kreatif" : "Creative Services"}
           </h2>
@@ -69,21 +69,21 @@ export function ServicesSection() {
         </div>
 
         {/* 5-Column Horizontal Cards matching Reference Photo 3 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
           {SERVICES_DATA.map((service, index) => {
             const Icon = service.icon;
             return (
               <div
                 key={index}
-                className="bg-white rounded-2xl border border-[#ECEEF1] p-6 flex flex-col justify-between hover:border-[#F47721]/40 hover:shadow-md transition-all duration-300 group"
+                className="bg-white rounded-2xl border border-[#ECEEF1] p-5 sm:p-6 flex flex-row items-start gap-4 sm:flex-col sm:gap-0 hover:border-[#F47721]/40 hover:shadow-md transition-all duration-300 group"
               >
-                <div>
-                  {/* Soft Orange Rounded Square with Orange Icon */}
-                  <div className="w-12 h-12 rounded-xl bg-[#FFF3E9] text-[#F47721] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200">
-                    <Icon className="w-5 h-5" />
-                  </div>
+                {/* Soft Orange Rounded Square with Orange Icon */}
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#FFF3E9] text-[#F47721] flex items-center justify-center shrink-0 mb-0 sm:mb-6 group-hover:scale-105 transition-transform duration-200">
+                  <Icon className="w-5 h-5" />
+                </div>
 
-                  <h3 className="text-base font-bold text-[#171A22] mb-2 group-hover:text-[#F47721] transition-colors">
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-[#171A22] mb-1 sm:mb-2 group-hover:text-[#F47721] transition-colors">
                     {titles[index] ?? service.title}
                   </h3>
 

@@ -194,7 +194,7 @@ export function ChatWidget() {
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="fixed bottom-24 right-6 z-30 p-2.5 rounded-full bg-white border border-[#ECEEF1] text-[#171A22] shadow-md hover:border-[#F47721] hover:text-[#F47721] transition-all"
+            className="fixed bottom-24 right-4 sm:right-6 z-30 p-2.5 rounded-full bg-white border border-[#ECEEF1] text-[#171A22] shadow-md hover:border-[#F47721] hover:text-[#F47721] transition-all"
           >
             <ArrowUp className="w-4 h-4" />
           </motion.button>
@@ -202,7 +202,7 @@ export function ChatWidget() {
       </AnimatePresence>
 
       {/* Floating Chat Trigger Button */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40">
         <motion.button
           onClick={isOpen ? closeChat : openChat}
           aria-label={isOpen ? (lang === "id" ? "Tutup chat AI" : "Close AI chat") : (lang === "id" ? "Buka chat Asisten Arvion" : "Open Arvion Assistant chat")}
@@ -229,7 +229,7 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-22 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[390px] h-[540px] max-h-[82vh] bg-white rounded-2xl shadow-2xl border border-[#ECEEF1] flex flex-col overflow-hidden"
+            className="fixed bottom-20 sm:bottom-22 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[390px] h-[540px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[82vh] bg-white rounded-2xl shadow-2xl border border-[#ECEEF1] flex flex-col overflow-hidden"
           >
             {/* Header: Charcoal with Orange accent */}
             <div className="bg-[#171A22] text-white p-4 flex items-center justify-between border-b border-slate-800 relative">
