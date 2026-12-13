@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import './GradientWaves.css';
 
 const ROOT = 'gradient-waves-container';
@@ -238,7 +238,7 @@ const groundAt = (point, aspect, s, look) => {
 const prefersReduced = () =>
   typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 
-export default function GradientWaves({
+function GradientWaves({
   horizonColor = '#5227FF',
   waveColor = '#FF9FFC',
   crestColor = '#FFFFFF',
@@ -631,3 +631,5 @@ export default function GradientWaves({
 
   return <div ref={containerRef} className={[ROOT, className].filter(Boolean).join(' ')} style={style} />;
 }
+
+export default memo(GradientWaves);

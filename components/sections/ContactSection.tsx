@@ -6,6 +6,8 @@ import { SITE_BRAND } from "@/data/siteContent";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import GradientWaves from "@/components/effects/GradientWaves";
 
+const gradientWavesStyle = { width: "100%", height: "100%" };
+
 export function ContactSection() {
   const { lang } = useLanguage();
   const copy =
@@ -112,7 +114,8 @@ export function ContactSection() {
           lightAngle={120}
           mouseInteraction
           swellOnClick
-          style={{ width: "100%", height: "100%" }}
+          dpr={1.5}
+          style={gradientWavesStyle}
         />
       </div>
 
