@@ -261,13 +261,17 @@ function GradientWaves({
   opacity = 1,
   grain = 0.2,
   quality = 'medium',
+  mobileQuality,
   intro = true,
   mouseInteraction = true,
+  mobileMouseInteraction,
   parallaxStrength = 0.5,
   mouseStrength = 0.6,
   swellOnClick = true,
   paused = false,
   dpr = 2,
+  mobileDpr,
+  mobileFps = 0,
   className = '',
   style
 }) {
@@ -300,13 +304,17 @@ function GradientWaves({
     opacity: clamp(opacity, 0, 1),
     grain: typeof grain === 'number' ? Math.max(0, grain) : grain ? 0.05 : 0,
     steps: QUALITY[quality] ?? QUALITY.medium,
+    mobileSteps: mobileQuality ? QUALITY[mobileQuality] ?? QUALITY.medium : null,
     intro,
     mouseInteraction,
+    mobileMouseInteraction: mobileMouseInteraction ?? mouseInteraction,
     parallaxStrength: Math.max(0, parallaxStrength),
     mouseStrength: clamp(mouseStrength, 0, 1),
     swellOnClick,
     paused,
-    dpr: Math.max(0.5, dpr)
+    dpr: Math.max(0.5, dpr),
+    mobileDpr: mobileDpr == null ? null : Math.max(0.5, mobileDpr),
+    mobileFps: clamp(mobileFps, 0, 60)
   };
   const settingsRef = useRef(settings);
   const wakeRef = useRef(null);
@@ -406,8 +414,10 @@ function GradientWaves({
       time: 0,
       clock: 0,
       last: 0,
+      lastFrame: 0,
       raf: 0,
       visible: false,
+      mobile: false,
       introAt: -1,
       pointer: [0.5, 0.5],
       inside: false,
@@ -418,9 +428,13 @@ function GradientWaves({
       seen: null
     };
 
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+    state.mobile = mobileQuery.matches;
+
     const fit = () => {
       const s = settingsRef.current;
-      const ratio = Math.min(window.devicePixelRatio || 1, s.dpr);
+      const maxDpr = state.mobile && s.mobileDpr !== null ? s.mobileDpr : s.dpr;
+      const ratio = Math.min(window.devicePixelRatio || 1, maxDpr);
       const width = Math.max(1, Math.round(state.cssWidth * ratio));
       const height = Math.max(1, Math.round(state.cssHeight * ratio));
       if (width === state.width && height === state.height) return;
@@ -480,7 +494,7 @@ function GradientWaves({
       );
       gl.uniform1f(u.uRelief, s.relief);
       gl.uniform1f(u.uSheen, s.sheen);
-      gl.uniform1f(u.uSteps, s.steps);
+      gl.uniform1f(u.uSteps, state.mobile && s.mobileSteps ? s.mobileSteps : s.steps);
       const slope =
         s.amplitude *
         ((s.waveScale / 7) * (1 + Math.abs(s.swell) / 20) +
@@ -512,14 +526,21 @@ function GradientWaves({
       state.raf = 0;
       if (!state.visible || document.hidden) return;
       const s = settingsRef.current;
+      const frameInterval = state.mobile && s.mobileFps > 0 ? 1000 / s.mobileFps : 0;
+      if (frameInterval && state.lastFrame && now - state.lastFrame < frameInterval) {
+        state.raf = requestAnimationFrame(tick);
+        return;
+      }
       const dt = state.last ? Math.min((now - state.last) / 1000, 0.1) : 0;
       state.last = now;
+      state.lastFrame = now;
       const reduced = prefersReduced();
       state.clock += dt;
       if (state.introAt < 0) state.introAt = state.clock;
       if (!s.paused && !reduced) state.time += dt * s.speed;
 
-      const steering = s.mouseInteraction && state.inside && !reduced;
+      const mouseInteraction = state.mobile ? s.mobileMouseInteraction : s.mouseInteraction;
+      const steering = mouseInteraction && state.inside && !reduced;
       const target = steering ? state.pointer : [0.5, 0.5];
       const ease = 1 - Math.exp(-dt / 0.45);
       const goalX = (target[0] - 0.5) * s.parallaxStrength * 0.35;
@@ -569,11 +590,13 @@ function GradientWaves({
     };
 
     const onMove = event => {
+      const s = settingsRef.current;
+      if (state.mobile ? !s.mobileMouseInteraction : !s.mouseInteraction) return;
       const point = local(event);
       const was = state.inside;
       state.inside = point.inside;
       if (point.inside) state.pointer = [point.x, point.y];
-      if ((point.inside || was) && settingsRef.current.mouseInteraction) wake();
+      if (point.inside || was) wake();
     };
 
     const onLeave = () => {
@@ -598,6 +621,15 @@ function GradientWaves({
       wake();
     };
 
+    const onMobileChange = () => {
+      state.mobile = mobileQuery.matches;
+      state.inside = false;
+      state.last = 0;
+      state.lastFrame = 0;
+      fit();
+      wake();
+    };
+
     const visibility = new IntersectionObserver(entries => {
       state.visible = entries.some(entry => entry.isIntersecting);
       wake();
@@ -610,6 +642,7 @@ function GradientWaves({
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown);
     document.documentElement.addEventListener('pointerleave', onLeave);
+    mobileQuery.addEventListener('change', onMobileChange);
     state.raf = requestAnimationFrame(tick);
 
     return () => {
@@ -621,6 +654,7 @@ function GradientWaves({
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       document.documentElement.removeEventListener('pointerleave', onLeave);
+      mobileQuery.removeEventListener('change', onMobileChange);
       gl.deleteProgram(program);
       gl.deleteBuffer(buffer);
       gl.deleteVertexArray(vao);
