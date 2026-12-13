@@ -37,9 +37,9 @@ const splitIntoCharacters = (text: string) =>
 const withFilter = (state: any, filter: string) =>
   state && typeof state === 'object' && !Array.isArray(state) ? { ...state, filter } : state;
 
-const LAYOUT_SPRING = { type: 'spring', damping: 25, stiffness: 300 };
-const WIDTH_SPRING = { type: 'spring', damping: 34, stiffness: 320 };
-const FLIP_STYLE = { transformOrigin: '50% 50% -0.45em', backfaceVisibility: 'hidden' };
+const LAYOUT_SPRING = { type: 'spring' as const, damping: 25, stiffness: 300 };
+const WIDTH_SPRING = { type: 'spring' as const, damping: 34, stiffness: 320 };
+const FLIP_STYLE = { transformOrigin: '50% 50% -0.45em', backfaceVisibility: 'hidden' as const };
 
 type EffectType = 'slide' | 'flip' | 'blur' | 'scale' | 'drop';
 type DirectionType = 'up' | 'down';
@@ -171,7 +171,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>((props, ref)
   onNextRef.current = onNext;
 
   const contentRef = useRef<HTMLSpanElement>(null);
-  const width = useMotionValue('auto');
+  const width = useMotionValue<number | string>('auto');
 
   const lastIndex = Math.max(texts.length - 1, 0);
   const activeIndex = Math.min(currentTextIndex, lastIndex);
