@@ -15,7 +15,7 @@ export function WhatsAppButton() {
   )}`;
 
   return (
-    <div className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-3">
+    <div data-lanyard-ignore className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-3">
       {/* WhatsApp Floating Button */}
       <motion.a
         href={WA_URL}

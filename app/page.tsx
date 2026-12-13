@@ -13,7 +13,7 @@ import { SplashScreen } from "@/components/shared/SplashScreen";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-white">
+    <main className="relative min-h-screen bg-white overflow-x-clip">
       <SplashScreen />
       <Navbar />
       <HeroSection />

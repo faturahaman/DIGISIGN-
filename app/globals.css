@@ -292,3 +292,19 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   ReactBits Lanyard
+   ──────────────────────────────────────────────────────────────────────────── */
+.lanyard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lanyard-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

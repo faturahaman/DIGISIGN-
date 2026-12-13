@@ -135,27 +135,27 @@ export function PortfolioGallery() {
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: 0.1 }}
               >
-                <div className="inline-block mb-2">
-                  <span className="text-xs font-semibold text-[#F47721] uppercase tracking-wide">
-                    {item.category}
-                  </span>
-                </div>
-                <h4 className="text-lg sm:text-xl font-bold text-[#171A22] mb-2 group-hover:text-[#F47721] transition-colors">
-                  {item.title}
-                </h4>
-                <p className="text-sm text-[#707581] mb-3 leading-relaxed">
-                  {item.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-md bg-[#F7F9FB] text-xs text-[#707581] border border-[#ECEEF1]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+               <div className="inline-block mb-2">
+                   <span className="text-xs font-semibold text-[#F47721] uppercase tracking-wide">
+                     {lang === "id" ? item.categoryId : item.category}
+                   </span>
+                 </div>
+                 <h4 className="text-lg sm:text-xl font-bold text-[#171A22] mb-2 group-hover:text-[#F47721] transition-colors">
+                   {lang === "id" ? item.titleId : item.title}
+                 </h4>
+                 <p className="text-sm text-[#707581] mb-3 leading-relaxed">
+                   {lang === "id" ? item.descriptionId : item.description}
+                 </p>
+                 <div className="flex flex-wrap gap-2">
+                   {(lang === "id" ? item.tagsId : item.tags).map((tag) => (
+                     <span
+                       key={tag}
+                       className="px-2.5 py-1 rounded-md bg-[#F7F9FB] text-xs text-[#707581] border border-[#ECEEF1]"
+                     >
+                       {tag}
+                     </span>
+                   ))}
+                 </div>
               </motion.div>
             </motion.div>
           ))}

@@ -1,12 +1,60 @@
 "use client";
 
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { HERO_STATS } from "@/data/siteContent";
-import { HeroAnimation } from "@/components/shared/HeroAnimation";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import RotatingText from "@/components/shared/RotatingText";
+import "@/components/shared/RotatingText.css";
+
+const Lanyard = dynamic(
+  () => import("@/components/shared/Lanyard").then((mod) => mod.Lanyard),
+  { ssr: false }
+);
+
+const DESKTOP_QUERY = "(min-width: 1024px)";
+const subscribeDesktop = (onChange: () => void) => {
+  const query = window.matchMedia(DESKTOP_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const getDesktopSnapshot = () => window.matchMedia(DESKTOP_QUERY).matches;
+const getDesktopServerSnapshot = () => false;
 
 export function HeroSection() {
   const { lang } = useLanguage();
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot
+  );
+  const rightColRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const [anchorRatio, setAnchorRatio] = useState(0.73);
+
+  useEffect(() => {
+    if (!isDesktop) return;
+    const updateAnchor = () => {
+      if (!overlayRef.current || !rightColRef.current) return;
+      const overlayRect = overlayRef.current.getBoundingClientRect();
+      const rightRect = rightColRef.current.getBoundingClientRect();
+      if (overlayRect.width > 0 && rightRect.width > 0) {
+        const centerX = rightRect.left + rightRect.width / 2 - overlayRect.left;
+        setAnchorRatio(centerX / overlayRect.width);
+      }
+    };
+
+    updateAnchor();
+    const observer = new ResizeObserver(updateAnchor);
+    if (overlayRef.current) observer.observe(overlayRef.current);
+    if (rightColRef.current) observer.observe(rightColRef.current);
+    window.addEventListener("resize", updateAnchor);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateAnchor);
+    };
+  }, [isDesktop]);
   const copy =
     lang === "id"
       ? {
@@ -30,12 +78,10 @@ export function HeroSection() {
       ? ["Tahun Pengalaman", "Proyek Selesai", "Klien Puas"]
       : ["Years Experience", "Projects Completed", "Happy Clients"];
 
-  const title =
-    lang === "id" ? (
-      <>Ide Jadi <br /><span className="text-[#F47721]">Dampak Nyata.</span></>
-    ) : (
-      <>Ideas into <br /><span className="text-[#F47721]">Impact.</span></>
-    );
+  const rotatingTexts =
+    lang === "id"
+      ? ["Dampak Nyata", "Hasil Maksimal", "Transformasi Digital"]
+      : ["Real Impact", "Maximum Results", "Digital Transformation"];
 
   const handleScrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -53,9 +99,9 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative pt-28 pb-14 sm:pt-40 sm:pb-24 overflow-hidden bg-white"
+      className="relative z-20 pt-28 pb-14 sm:pt-40 sm:pb-24 bg-white"
     >
-      <div className="container-arvion">
+      <div className="container-arvion relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Hero Content & CTAs (as in Reference Photo 1) */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
@@ -66,8 +112,25 @@ export function HeroSection() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-[clamp(2.25rem,10.5vw,4.25rem)] font-extrabold text-[#171A22] tracking-tight leading-[1.08] mb-4 sm:mb-5">
-              {title}
+            <h1 className="w-full min-w-0 text-[clamp(1.4rem,7.5vw,4.25rem)] font-extrabold text-[#171A22] tracking-tight leading-[1.08] mb-4 sm:mb-5">
+              {lang === "id" ? "Ide Jadi" : "Ideas Into"}
+              <br />
+              <RotatingText
+                texts={rotatingTexts}
+                effect="slide"
+                direction="up"
+                rotationInterval={3000}
+                staggerDuration={0.03}
+                staggerFrom="first"
+                splitBy="words"
+                loop={true}
+                auto={true}
+                highlight={true}
+                highlightColor="#F47721"
+                mainClassName="ml-0"
+                elementLevelClassName="inline-block"
+                style={{ color: "#ffffff" }}
+              />
             </h1>
 
             {/* Subtitle */}
@@ -114,12 +177,34 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column: Visual Mockup matching Reference Photo 1 */}
-          <div className="lg:col-span-5 flex items-center justify-center w-full">
-            <HeroAnimation />
+           {/* Right Column: Spacer (blur effect removed) */}
+           <div
+            ref={rightColRef}
+            className="hidden lg:flex lg:col-span-5 items-center justify-center w-full relative pointer-events-none"
+          >
           </div>
         </div>
       </div>
+
+      {/* Full-width Lanyard overlay so dragging across hero text never clips */}
+      {isDesktop && (
+        <div
+          ref={overlayRef}
+          className="pointer-events-none hidden lg:block absolute inset-x-0 top-0 h-[calc(100%+180px)] z-30"
+        >
+          <Lanyard
+            frontImage="/arviontiv2.png"
+            imageFit="cover"
+            cardColor="#030E22"
+            strapColor="#171A22"
+            anchor={anchorRatio}
+            size={0.39}
+            strapLength={0.46}
+            elasticity={0.45}
+            passthrough
+          />
+        </div>
+      )}
     </section>
   );
 }

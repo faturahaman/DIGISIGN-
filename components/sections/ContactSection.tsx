@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Mail, Phone, Globe, Sparkles, ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
 import { SITE_BRAND } from "@/data/siteContent";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import GradientWaves from "@/components/effects/GradientWaves";
 
 export function ContactSection() {
   const { lang } = useLanguage();
@@ -94,14 +95,34 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-white border-t border-[#ECEEF1]">
-      <div className="container-arvion">
+    <section
+      id="contact"
+      className="relative isolate overflow-hidden border-t border-white/10 bg-[#100E14] py-16 sm:py-24"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <GradientWaves
+          horizonColor="#f97316"
+          waveColor="#ffffff"
+          crestColor="#FFFFFF"
+          speed={0.4}
+          amplitude={2.5}
+          fogDepth={60}
+          opacity={0.55}
+          relief={1}
+          lightAngle={120}
+          mouseInteraction
+          swellOnClick
+          style={{ width: "100%", height: "100%" }}
+        />
+      </div>
+
+      <div className="container-arvion relative z-10">
         {/* Section Header matching Reference Photo 6 */}
         <div className="mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-3">
             {copy.title}
           </h2>
-          <p className="text-sm sm:text-base text-[#707581] max-w-2xl">
+          <p className="text-sm sm:text-base text-white/70 max-w-2xl">
             {copy.description}
           </p>
         </div>
@@ -111,12 +132,12 @@ export function ContactSection() {
           <div className="lg:col-span-5 space-y-5 sm:space-y-6 pt-0 sm:pt-2">
             {/* Item 1: Email */}
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl border border-[#ECEEF1] bg-white flex items-center justify-center text-[#F47721] shrink-0">
+              <div className="w-11 h-11 rounded-xl border border-white/15 bg-white/10 flex items-center justify-center text-[#F47721] shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
               <a
                 href={`mailto:${SITE_BRAND.email}`}
-                className="text-sm sm:text-base font-semibold text-[#171A22] hover:text-[#F47721] transition-colors break-all"
+                className="text-sm sm:text-base font-semibold text-white hover:text-[#FF9B4A] transition-colors break-all"
               >
                 {SITE_BRAND.email}
               </a>
@@ -124,14 +145,14 @@ export function ContactSection() {
 
             {/* Item 2: Phone */}
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl border border-[#ECEEF1] bg-white flex items-center justify-center text-[#F47721] shrink-0">
+              <div className="w-11 h-11 rounded-xl border border-white/15 bg-white/10 flex items-center justify-center text-[#F47721] shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
               <a
                 href={`https://wa.me/${SITE_BRAND.phoneRaw}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm sm:text-base font-semibold text-[#171A22] hover:text-[#F47721] transition-colors"
+                className="text-sm sm:text-base font-semibold text-white hover:text-[#FF9B4A] transition-colors"
               >
                 {SITE_BRAND.phone}
               </a>
@@ -139,20 +160,20 @@ export function ContactSection() {
 
             {/* Item 3: Location */}
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl border border-[#ECEEF1] bg-white flex items-center justify-center text-[#F47721] shrink-0">
+              <div className="w-11 h-11 rounded-xl border border-white/15 bg-white/10 flex items-center justify-center text-[#F47721] shrink-0">
                 <Globe className="w-5 h-5" />
               </div>
-              <span className="text-sm sm:text-base font-semibold text-[#171A22] leading-snug">
+              <span className="text-sm sm:text-base font-semibold text-white leading-snug">
                 Indonesia · Working Worldwide
               </span>
             </div>
 
             {/* Item 4: Status */}
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl border border-[#ECEEF1] bg-white flex items-center justify-center text-[#F47721] shrink-0">
+              <div className="w-11 h-11 rounded-xl border border-white/15 bg-white/10 flex items-center justify-center text-[#F47721] shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <span className="text-sm sm:text-base font-semibold text-[#171A22] leading-snug">
+              <span className="text-sm sm:text-base font-semibold text-white leading-snug">
                 Available for new projects
               </span>
             </div>
@@ -193,7 +214,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-xs font-semibold text-[#171A22] mb-2"
+                      className="block text-xs font-semibold text-white mb-2"
                     >
                       {copy.name}
                     </label>
@@ -221,7 +242,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-semibold text-[#171A22] mb-2"
+                      className="block text-xs font-semibold text-white mb-2"
                     >
                       {copy.email}
                     </label>
@@ -252,7 +273,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="projectType"
-                      className="block text-xs font-semibold text-[#171A22] mb-2"
+                      className="block text-xs font-semibold text-white mb-2"
                     >
                       {copy.projectType}
                     </label>
@@ -276,7 +297,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="budgetRange"
-                      className="block text-xs font-semibold text-[#171A22] mb-2"
+                      className="block text-xs font-semibold text-white mb-2"
                     >
                       {copy.budget}
                     </label>
@@ -301,7 +322,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-xs font-semibold text-[#171A22] mb-2"
+                    className="block text-xs font-semibold text-white mb-2"
                   >
                     {copy.message}
                   </label>
@@ -337,7 +358,7 @@ export function ContactSection() {
                 </button>
 
                 {/* Prototype note under button */}
-                <p className="text-[11px] text-[#707581] text-center pt-1">
+                <p className="text-[11px] text-white/60 text-center pt-1">
                   {copy.prototype}
                 </p>
               </form>
@@ -345,6 +366,10 @@ export function ContactSection() {
           </div>
         </div>
       </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-8 bg-gradient-to-b from-transparent via-[#171A22]/30 to-[#171A22] backdrop-blur-sm sm:h-10"
+      />
     </section>
   );
 }

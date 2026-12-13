@@ -189,6 +189,7 @@ export function ChatWidget() {
       <AnimatePresence>
         {showScrollTop && (
           <motion.button
+            data-lanyard-ignore
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
@@ -202,7 +203,7 @@ export function ChatWidget() {
       </AnimatePresence>
 
       {/* Floating Chat Trigger Button */}
-      <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40">
+      <div data-lanyard-ignore className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40">
         <motion.button
           onClick={isOpen ? closeChat : openChat}
           aria-label={isOpen ? (lang === "id" ? "Tutup chat AI" : "Close AI chat") : (lang === "id" ? "Buka chat Asisten Arvion" : "Open Arvion Assistant chat")}
@@ -225,6 +226,7 @@ export function ChatWidget() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            data-lanyard-ignore
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
