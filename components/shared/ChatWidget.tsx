@@ -195,7 +195,7 @@ export function ChatWidget() {
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="fixed bottom-24 right-4 sm:right-6 z-30 p-2.5 rounded-full bg-white border border-[#ECEEF1] text-[#171A22] shadow-md hover:border-[#F47721] hover:text-[#F47721] transition-all"
+            className="fixed bottom-24 right-4 sm:right-6 z-30 p-2.5 rounded-full bg-[var(--surface)] border border-[var(--border-strong)] text-[var(--text-primary)] shadow-md hover:border-[#F47721] hover:text-[#F47721] transition-all"
           >
             <ArrowUp className="w-4 h-4" />
           </motion.button>
@@ -232,7 +232,7 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-20 sm:bottom-22 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[390px] h-[540px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[82vh] bg-white rounded-2xl shadow-2xl border border-[#ECEEF1] flex flex-col overflow-hidden"
+            className="fixed bottom-20 sm:bottom-22 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[390px] h-[540px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[82vh] bg-[var(--surface)] rounded-2xl shadow-2xl border border-[var(--border-strong)] flex flex-col overflow-hidden"
           >
             {/* Header: Charcoal with Orange accent */}
             <div className="bg-[#171A22] text-white p-4 flex items-center justify-between border-b border-slate-800 relative">
@@ -275,7 +275,7 @@ export function ChatWidget() {
             </div>
 
             {/* Messages Content */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#FFFAF6]/60">
+            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[var(--surface-2)]/60">
               {messages.map((msg, index) => {
                 const isUser = msg.role === "user";
                 return (
@@ -299,7 +299,7 @@ export function ChatWidget() {
                       className={`max-w-[80%] p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
                         isUser
                           ? "bg-[#F47721] text-white rounded-tr-xs shadow-xs font-medium"
-                          : "bg-white text-[#171A22] border border-[#ECEEF1] rounded-tl-xs shadow-xs"
+                          : "bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border-strong)] rounded-tl-xs shadow-xs"
                       }`}
                     >
                       <div className="whitespace-pre-line">{msg.content}</div>
@@ -309,11 +309,11 @@ export function ChatWidget() {
               })}
 
               {isLoading && (
-                <div className="flex items-center gap-2 text-xs text-[#707581] p-2.5 bg-white rounded-xl border border-[#ECEEF1] w-fit shadow-xs">
+                <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] p-2.5 bg-[var(--surface)] rounded-xl border border-[var(--border-strong)] w-fit shadow-xs">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F47721] animate-bounce" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F47721] animate-bounce [animation-delay:0.2s]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F47721] animate-bounce [animation-delay:0.4s]" />
-                  <span className="ml-1 text-[11px] font-medium text-[#707581]">
+                  <span className="ml-1 text-[11px] font-medium text-[var(--text-muted)]">
                     {lang === "id" ? "Arvion sedang merespon..." : "Arvion is responding..."}
                   </span>
                 </div>
@@ -323,8 +323,8 @@ export function ChatWidget() {
             </div>
 
             {/* Dynamic Quick Replies Pills */}
-            <div className="px-3 py-2 bg-white border-t border-[#ECEEF1] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <span className="text-[10px] font-bold text-[#707581] uppercase tracking-wider shrink-0 pl-1">
+            <div className="px-3 py-2 bg-[var(--surface)] border-t border-[var(--border-strong)] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider shrink-0 pl-1">
                 {lang === "id" ? "Tanya:" : "Ask:"}
               </span>
               {currentQuickReplies.map((q, idx) => (
@@ -338,7 +338,7 @@ export function ChatWidget() {
                     }
                   }}
                   disabled={isLoading}
-                  className="whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#FFF3E9] text-[#F47721] hover:bg-[#F47721] hover:text-white border border-[#FFE2CC] transition-all shrink-0 disabled:opacity-50"
+                  className="whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-[var(--surface-3)] text-[#F47721] hover:bg-[#F47721] hover:text-white border border-[var(--border-soft)] transition-all shrink-0 disabled:opacity-50"
                 >
                   {q}
                 </button>
@@ -351,7 +351,7 @@ export function ChatWidget() {
                 e.preventDefault();
                 handleSend(input);
               }}
-              className="p-3 bg-white border-t border-[#ECEEF1] flex items-center gap-2"
+              className="p-3 bg-[var(--surface)] border-t border-[var(--border-strong)] flex items-center gap-2"
             >
               <input
                 type="text"
@@ -359,7 +359,7 @@ export function ChatWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={lang === "id" ? "Tanyakan layanan atau proyek..." : "Ask about services or a project..."}
                 disabled={isLoading}
-                className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-[#FFFAF6] border border-[#ECEEF1] rounded-xl text-[#171A22] placeholder-slate-400 focus:outline-hidden focus:border-[#F47721] focus:bg-white transition-colors"
+                className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-[var(--surface-2)] border border-[var(--border-strong)] rounded-xl text-[var(--text-primary)] placeholder-slate-400 focus:outline-hidden focus:border-[#F47721] focus:bg-[var(--surface)] transition-colors"
               />
               <button
                 type="submit"

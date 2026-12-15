@@ -167,17 +167,17 @@ export function ProcessSection() {
   };
 
   return (
-    <section id="process" className="py-16 sm:py-24 bg-[#FFFAF6] border-t border-[#ECEEF1]">
+    <section id="process" className="py-16 sm:py-24 bg-[var(--surface-2)] border-t border-[var(--border-strong)]">
       <div className="container-arvion">
         {/* Section Header */}
         <div className="mb-10 sm:mb-14 max-w-2xl">
           <span className="block text-xs font-bold tracking-widest text-[#F47721] uppercase mb-3">
             {copy.eyebrow}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight mb-3">
             {copy.title}
           </h2>
-          <p className="text-sm sm:text-base text-[#707581] leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
             {copy.subtitle}
           </p>
         </div>
@@ -196,17 +196,17 @@ export function ProcessSection() {
               return (
                 <div
                   key={step.number}
-                  className="group rounded-2xl border border-[#ECEEF1] bg-white p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#F47721]/40 hover:shadow-[0_18px_40px_-15px_rgba(23,26,34,0.1)]"
+                  className="group rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#F47721]/40 hover:shadow-[0_18px_40px_-15px_rgba(23,26,34,0.1)]"
                 >
                   <div>
                     {/* Top Row: Icon + Step Number & Phase Pill */}
                     <div className="flex items-center justify-between gap-2 mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-[#FFF3E9] border border-[#FFE2CC] text-[#F47721] flex items-center justify-center shrink-0 group-hover:bg-[#F47721] group-hover:text-white group-hover:border-[#F47721] transition-colors duration-300">
+                      <div className="w-12 h-12 rounded-2xl bg-[var(--surface-3)] border border-[var(--border-soft)] text-[#F47721] flex items-center justify-center shrink-0 group-hover:bg-[#F47721] group-hover:text-white group-hover:border-[#F47721] transition-colors duration-300">
                         <Icon className="w-5 h-5" />
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F7F9FB] border border-[#ECEEF1] px-2.5 py-1 text-[11px] font-semibold text-[#596170]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-4)] border border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted-2)]">
                           <Clock className="w-3 h-3 text-[#F47721]" />
                           {step.duration}
                         </span>
@@ -217,10 +217,10 @@ export function ProcessSection() {
                     </div>
 
                     {/* Title & Description */}
-                    <h3 className="text-xl font-extrabold text-[#171A22] mb-2 group-hover:text-[#F47721] transition-colors">
+                    <h3 className="text-xl font-extrabold text-[var(--text-primary)] mb-2 group-hover:text-[#F47721] transition-colors">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#707581] leading-relaxed mb-5">
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-5">
                       {step.description}
                     </p>
 
@@ -229,7 +229,7 @@ export function ProcessSection() {
                       {step.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2 text-xs text-[#4F5662] leading-snug"
+                          className="flex items-start gap-2 text-xs text-[var(--text-muted-3)] leading-snug"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#F47721] shrink-0 mt-0.5" />
                           <span>{point}</span>
@@ -239,11 +239,11 @@ export function ProcessSection() {
                   </div>
 
                   {/* Bottom Deliverable Tag */}
-                  <div className="pt-4 border-t border-[#ECEEF1]">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#707581] mb-1">
+                  <div className="pt-4 border-t border-[var(--border-strong)]">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1">
                       {copy.outputLabel}
                     </span>
-                    <span className="inline-block text-xs font-bold text-[#171A22]">
+                    <span className="inline-block text-xs font-bold text-[var(--text-primary)]">
                       {step.deliverable}
                     </span>
                   </div>
@@ -254,13 +254,13 @@ export function ProcessSection() {
         </div>
 
         {/* Bottom Collaboration Summary Bar */}
-        <div className="mt-8 sm:mt-10 rounded-2xl border border-[#ECEEF1] bg-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="mt-8 sm:mt-10 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5">
             <div>
-              <h3 className="text-base sm:text-lg font-extrabold text-[#171A22]">
+              <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)]">
                 {copy.ctaTitle}
               </h3>
-              <p className="text-xs sm:text-sm text-[#707581] mt-0.5">
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
                 {copy.ctaDesc}
               </p>
             </div>
@@ -268,7 +268,7 @@ export function ProcessSection() {
               {copy.highlights.map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5662]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted-3)]"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F47721]" />
                   {item}

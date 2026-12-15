@@ -148,7 +148,7 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
               animate="animate"
               exit="exit"
               style={{ willChange: "transform, opacity" }}
-              className="relative w-full max-w-[88vw] sm:max-w-lg max-h-[85vh] flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transform-gpu"
+              className="relative w-full max-w-[88vw] sm:max-w-lg max-h-[85vh] flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[var(--surface)] shadow-2xl transform-gpu"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Image Banner */}
@@ -180,7 +180,7 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
                 </button>
 
                 {/* Floating Service Icon */}
-                <div className="absolute bottom-3 left-4 z-30 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-100 bg-white shadow-lg">
+                <div className="absolute bottom-3 left-4 z-30 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-100 bg-[var(--surface)] shadow-lg">
                   <service.icon className="h-5.5 w-5.5 text-amber-500" />
                 </div>
               </div>
@@ -220,7 +220,7 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
                     </h3>
                     <div className="flex flex-col gap-3">
                       {service.packages.map((pkg, i) => (
-                        <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-white hover:border-amber-200 transition-all duration-300">
+                        <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-[var(--surface)] hover:border-amber-200 transition-all duration-300">
                           <div className="flex-1 pr-2">
                             <div className="flex items-center gap-2 mb-1 flex-wrap">
                               <span className="px-2.5 py-0.5 rounded bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-wider border border-amber-100">
@@ -271,7 +271,7 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
                         </div>
                         <button
                           onClick={() => handlePackageOrder("Pelajar (" + service.studentPricing!.name + ")", service.studentPricing!.price)}
-                          className="flex items-center gap-2 bg-white text-violet-900 hover:bg-violet-50 text-xs px-3.5 py-2.5 rounded-xl font-bold shadow-xs border border-violet-100 transition-all active:scale-95"
+                          className="flex items-center gap-2 bg-[var(--surface)] text-violet-900 hover:bg-violet-50 text-xs px-3.5 py-2.5 rounded-xl font-bold shadow-xs border border-violet-100 transition-all active:scale-95"
                         >
                           <ArrowRight className="h-3.5 w-3.5 text-violet-600" />
                           {t.modal.takePromo}

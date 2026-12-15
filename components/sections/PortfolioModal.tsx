@@ -98,10 +98,10 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative z-10 w-full max-w-4xl max-h-[92dvh] sm:max-h-[88vh] flex flex-col bg-white rounded-t-3xl sm:rounded-3xl shadow-[0_24px_64px_-12px_rgba(23,26,34,0.28)] border border-[#ECEEF1]/80 overflow-hidden will-change-transform"
+            className="relative z-10 w-full max-w-4xl max-h-[92dvh] sm:max-h-[88vh] flex flex-col bg-[var(--surface)] rounded-t-3xl sm:rounded-3xl shadow-[0_24px_64px_-12px_rgba(23,26,34,0.28)] border border-[var(--border-strong)]/80 overflow-hidden will-change-transform"
           >
             {/* Mobile Drag Indicator Pill */}
-            <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-[#FFFAF6] shrink-0">
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-[var(--surface-2)] shrink-0">
               <span className="w-10 h-1 rounded-full bg-slate-300" />
             </div>
 
@@ -110,7 +110,7 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
               type="button"
               onClick={onClose}
               aria-label={copy.closeLabel}
-              className="absolute right-3.5 top-3.5 sm:right-5 sm:top-5 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-[#171A22] hover:text-[#F47721] border border-[#ECEEF1] shadow-md flex items-center justify-center transition-all active:scale-95"
+              className="absolute right-3.5 top-3.5 sm:right-5 sm:top-5 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[var(--surface)] text-[var(--text-primary)] hover:text-[#F47721] border border-[var(--border-strong)] shadow-md flex items-center justify-center transition-all active:scale-95"
             >
               <X className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
@@ -118,8 +118,8 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
             {/* Scrollable Body */}
             <div className="overflow-y-auto overscroll-contain flex-1">
               {/* Top Showcase Preview Stage */}
-              <div className="relative bg-gradient-to-b from-[#FFFAF6] to-[#F3F5F8] p-3 sm:p-5 border-b border-[#ECEEF1]">
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#EAECEF] border border-[#ECEEF1] shadow-sm">
+              <div className="relative bg-gradient-to-b from-[#FFFAF6] to-[#F3F5F8] p-3 sm:p-5 border-b border-[var(--border-strong)]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[var(--surface-5)] border border-[var(--border-strong)] shadow-sm">
                   <Image
                     src={item.image}
                     alt={lang === "id" ? item.titleId : item.title}
@@ -133,9 +133,9 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent" />
 
                   {/* Floating Category Pill */}
-                  <div className="absolute left-3 bottom-3 sm:left-4 sm:bottom-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 shadow-sm border border-[#ECEEF1]">
+                  <div className="absolute left-3 bottom-3 sm:left-4 sm:bottom-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 shadow-sm border border-[var(--border-strong)]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F47721]" />
-                    <span className="text-[11px] sm:text-xs font-bold text-[#171A22] tracking-wide uppercase">
+                    <span className="text-[11px] sm:text-xs font-bold text-[var(--text-primary)] tracking-wide uppercase">
                       {lang === "id" ? item.categoryId : item.category}
                     </span>
                   </div>
@@ -153,12 +153,12 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
 
                   <h2
                     id="portfolio-modal-title"
-                    className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#171A22] tracking-tight leading-tight mb-3"
+                    className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-tight mb-3"
                   >
                     {lang === "id" ? item.titleId : item.title}
                   </h2>
 
-                  <p className="text-sm sm:text-base text-[#596170] leading-relaxed max-w-3xl">
+                  <p className="text-sm sm:text-base text-[var(--text-muted-2)] leading-relaxed max-w-3xl">
                     {lang === "id" ? item.descriptionId : item.description}
                   </p>
                 </div>
@@ -167,14 +167,14 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 mb-7">
                   {/* Left: Project Story / Details */}
                   {item.details && (
-                    <div className="md:col-span-7 rounded-2xl border border-[#ECEEF1] bg-white p-4 sm:p-5">
+                    <div className="md:col-span-7 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-4 sm:p-5">
                       <div className="flex items-center gap-2 mb-2.5">
                         <span className="w-1 h-4 rounded-full bg-[#F47721]" />
-                        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#171A22]">
+                        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
                           {copy.projectStory}
                         </h3>
                       </div>
-                      <p className="text-sm text-[#707581] leading-relaxed">
+                      <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                         {lang === "id" ? item.detailsId : item.details}
                       </p>
                     </div>
@@ -184,12 +184,12 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
                   <div
                     className={`${
                       item.details ? "md:col-span-5" : "md:col-span-12"
-                    } rounded-2xl border border-[#FFE2CC]/80 bg-[#FFFAF6] p-4 sm:p-5 flex flex-col justify-between`}
+                    } rounded-2xl border border-[var(--border-soft)]/80 bg-[var(--surface-2)] p-4 sm:p-5 flex flex-col justify-between`}
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-3">
                         <Layers className="w-4 h-4 text-[#F47721]" />
-                        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#171A22]">
+                        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
                           {copy.projectFocus}
                         </h3>
                       </div>
@@ -198,7 +198,7 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
                         {(lang === "id" ? item.tagsId : item.tags).map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-xl border border-[#ECEEF1] bg-white px-3 py-1.5 text-xs font-semibold text-[#171A22] shadow-2xs"
+                            className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs"
                           >
                             {tag}
                           </span>
@@ -206,23 +206,23 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-[#707581] mt-4 pt-3 border-t border-[#FFE2CC]/60 leading-relaxed">
+                    <p className="text-[11px] text-[var(--text-muted)] mt-4 pt-3 border-t border-[var(--border-soft)]/60 leading-relaxed">
                       {copy.deliverableNote}
                     </p>
                   </div>
                 </div>
 
                 {/* Bottom Action Footer (Ergonomic on Mobile & Clean on Desktop) */}
-                <div className="pt-5 border-t border-[#ECEEF1] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="pt-5 border-t border-[var(--border-strong)] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="sm:hidden w-full py-3 px-5 rounded-xl border border-[#ECEEF1] bg-white text-sm font-bold text-[#707581] hover:text-[#171A22] transition-colors"
+                    className="sm:hidden w-full py-3 px-5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-sm font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
                   >
                     {copy.close}
                   </button>
 
-                  <p className="hidden sm:block text-xs text-[#707581]">
+                  <p className="hidden sm:block text-xs text-[var(--text-muted)]">
                     Arvion Creative · Digital Product &amp; Brand Studio
                   </p>
 

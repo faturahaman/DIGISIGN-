@@ -139,7 +139,7 @@ export function Footer() {
                   suppressHydrationWarning
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={lang === "id" ? "Alamat email Anda" : "Your email address"}
-                  className="w-full bg-white text-[#171A22] placeholder-slate-400 text-sm pl-4 pr-14 py-3 rounded-xl focus:outline-hidden"
+                  className="w-full bg-[var(--surface)] text-[var(--text-primary)] placeholder-slate-400 text-sm pl-4 pr-14 py-3 rounded-xl focus:outline-hidden"
                   required
                 />
                 <button

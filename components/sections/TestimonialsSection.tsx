@@ -39,11 +39,11 @@ export function TestimonialsSection() {
   const heading =
     lang === "id" ? "Kata Baik, Hasil Nyata" : "Kind Words, Real Results";
   return (
-    <section id="testimonials" className="py-16 sm:py-24 bg-white border-t border-[#ECEEF1]">
+    <section id="testimonials" className="py-16 sm:py-24 bg-[var(--surface)] border-t border-[var(--border-strong)]">
       <div className="container-arvion">
         {/* Section Header matching Reference Photo 4 */}
         <div className="mb-8 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight">
             {heading}
           </h2>
         </div>
@@ -53,7 +53,7 @@ export function TestimonialsSection() {
           {TESTIMONIALS.map((item, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl border border-[#ECEEF1] p-6 sm:p-8 flex flex-col justify-between hover:border-[#F47721]/30 hover:shadow-md transition-all duration-300"
+              className="bg-[var(--surface)] rounded-2xl border border-[var(--border-strong)] p-6 sm:p-8 flex flex-col justify-between hover:border-[#F47721]/30 hover:shadow-md transition-all duration-300"
             >
               <div>
                 {/* Orange Quotation Mark as in Photo 4 */}
@@ -62,7 +62,7 @@ export function TestimonialsSection() {
                 </div>
 
                 {/* Quote Text */}
-                <p className="text-[#171A22] text-sm sm:text-[0.9375rem] leading-relaxed mb-8">
+                <p className="text-[var(--text-primary)] text-sm sm:text-[0.9375rem] leading-relaxed mb-8">
                   {testimonials[index]}
                 </p>
               </div>
@@ -73,10 +73,10 @@ export function TestimonialsSection() {
                   {item.initials}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#171A22]">
+                  <h4 className="text-sm font-bold text-[var(--text-primary)]">
                     {item.name}
                   </h4>
-                  <p className="text-xs text-[#707581] mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     {item.position}
                   </p>
                 </div>

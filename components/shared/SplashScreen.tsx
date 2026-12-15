@@ -74,7 +74,7 @@ export function SplashScreen() {
             className="absolute left-6 top-8 flex items-center gap-3 sm:left-12 sm:top-12"
           >
             <span className="h-7 w-1.5 bg-[#F47721]" />
-            <span className="text-[10px] font-bold tracking-[0.42em] text-[#171A22] sm:text-sm">
+            <span className="text-[10px] font-bold tracking-[0.42em] text-[var(--text-primary)] sm:text-sm">
               DIGITAL AGENCY
             </span>
           </motion.div>
@@ -142,7 +142,7 @@ export function SplashScreen() {
                     initial={{ y: 45, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.75, delay: 2.15, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-center text-[clamp(1.6rem,6.5vw,3.5rem)] font-extrabold leading-tight tracking-tight text-[#171A22]"
+                    className="text-center text-[clamp(1.6rem,6.5vw,3.5rem)] font-extrabold leading-tight tracking-tight text-[var(--text-primary)]"
                   >
                     Web &amp; Design Agency
                   </motion.h1>
@@ -158,7 +158,7 @@ export function SplashScreen() {
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.65, delay: 2.55 }}
-                  className="mx-auto mt-3 max-w-[320px] px-2 text-center text-[clamp(0.75rem,2vw,1.25rem)] leading-relaxed text-[#707581] sm:mt-4 sm:max-w-none"
+                  className="mx-auto mt-3 max-w-[320px] px-2 text-center text-[clamp(0.75rem,2vw,1.25rem)] leading-relaxed text-[var(--text-muted)] sm:mt-4 sm:max-w-none"
                 >
                   Modern websites and strategic design for growing brands.
                 </motion.p>
@@ -178,7 +178,7 @@ export function SplashScreen() {
             type="button"
             onClick={closeSplash}
             suppressHydrationWarning
-            className="absolute right-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#ECEEF1] bg-white/80 px-3 py-1.5 text-[11px] font-bold text-[#707581] backdrop-blur-sm transition-colors hover:border-[#F47721] hover:text-[#F47721] sm:right-8 sm:top-8"
+            className="absolute right-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-white/80 px-3 py-1.5 text-[11px] font-bold text-[var(--text-muted)] backdrop-blur-sm transition-colors hover:border-[#F47721] hover:text-[#F47721] sm:right-8 sm:top-8"
           >
             <span>Lewati</span>
             <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />

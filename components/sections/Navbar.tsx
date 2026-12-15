@@ -17,7 +17,7 @@ function LanguageSwitch({
 }) {
   return (
     <div
-      className={`flex items-center rounded-xl border border-[#ECEEF1] bg-white p-1 shadow-xs ${className}`}
+      className={`flex items-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-1 shadow-xs ${className}`}
       aria-label={lang === "id" ? "Pilihan bahasa" : "Language selection"}
     >
       <button
@@ -26,8 +26,8 @@ function LanguageSwitch({
         suppressHydrationWarning
         className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
           lang === "id"
-            ? "bg-[#FFF3E9] text-[#F47721]"
-            : "text-[#707581] hover:text-[#171A22]"
+            ? "bg-[var(--surface-3)] text-[#F47721]"
+            : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         }`}
         aria-pressed={lang === "id"}
       >
@@ -39,8 +39,8 @@ function LanguageSwitch({
         suppressHydrationWarning
         className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
           lang === "en"
-            ? "bg-[#FFF3E9] text-[#F47721]"
-            : "text-[#707581] hover:text-[#171A22]"
+            ? "bg-[var(--surface-3)] text-[#F47721]"
+            : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         }`}
         aria-pressed={lang === "en"}
       >
@@ -154,7 +154,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-[#ECEEF1] shadow-xs py-2.5 sm:py-3.5"
+          ? "bg-white/95 backdrop-blur-md border-b border-[var(--border-strong)] shadow-xs py-2.5 sm:py-3.5"
           : "bg-white/80 backdrop-blur-xs py-3.5 sm:py-5 border-b border-transparent"
       }`}
     >
@@ -193,7 +193,7 @@ export function Navbar() {
                 className={`text-sm font-semibold transition-colors duration-150 ${
                   isActive
                     ? "text-[#F47721] font-bold"
-                    : "text-[#171A22] hover:text-[#F47721]"
+                    : "text-[var(--text-primary)] hover:text-[#F47721]"
                 }`}
               >
                 {navLabels[item.href] ?? item.label}
@@ -224,7 +224,7 @@ export function Navbar() {
             suppressHydrationWarning
             aria-expanded={isOpen}
             aria-label={isOpen ? "Close menu" : "Open menu"}
-            className="p-2 rounded-lg text-[#171A22] hover:bg-[#FFFAF6] border border-[#ECEEF1] transition-colors"
+            className="p-2 rounded-lg text-[var(--text-primary)] hover:bg-[var(--surface-2)] border border-[var(--border-strong)] transition-colors"
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -233,7 +233,7 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {isOpen && (
-        <div className="lg:hidden border-b border-[#ECEEF1] bg-white px-4 py-4 shadow-lg animate-in slide-in-from-top-4 duration-200 max-h-[calc(100dvh-72px)] overflow-y-auto">
+        <div className="lg:hidden border-b border-[var(--border-strong)] bg-[var(--surface)] px-4 py-4 shadow-lg animate-in slide-in-from-top-4 duration-200 max-h-[calc(100dvh-72px)] overflow-y-auto">
           <nav className="flex flex-col space-y-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.href.replace("#", "");
@@ -244,8 +244,8 @@ export function Navbar() {
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={`px-3.5 py-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-between ${
                     isActive
-                      ? "text-[#F47721] bg-[#FFF3E9] font-bold"
-                      : "text-[#171A22] hover:bg-[#FFFAF6]"
+                      ? "text-[#F47721] bg-[var(--surface-3)] font-bold"
+                      : "text-[var(--text-primary)] hover:bg-[var(--surface-2)]"
                   }`}
                 >
                   <span>{navLabels[item.href] ?? item.label}</span>
@@ -255,7 +255,7 @@ export function Navbar() {
                 </a>
               );
             })}
-            <div className="pt-3 mt-2 border-t border-[#ECEEF1]">
+            <div className="pt-3 mt-2 border-t border-[var(--border-strong)]">
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, "#contact")}

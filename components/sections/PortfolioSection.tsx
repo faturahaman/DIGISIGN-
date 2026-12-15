@@ -19,14 +19,14 @@ export function PortfolioSection() {
         };
 
   return (
-    <section id="projects" className="py-16 sm:py-24 bg-white border-t border-[#ECEEF1]">
+    <section id="projects" className="py-16 sm:py-24 bg-[var(--surface)] border-t border-[var(--border-strong)]">
       <div className="container-arvion">
         {/* Single Clean Section Header */}
         <div className="mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171A22] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight">
             {copy.title}
           </h2>
-          <p className="text-sm sm:text-base text-[#707581] mt-3 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--text-muted)] mt-3 max-w-2xl leading-relaxed">
             {copy.description}
           </p>
         </div>

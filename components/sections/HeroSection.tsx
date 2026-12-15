@@ -117,20 +117,20 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative z-20 pt-28 pb-14 sm:pt-40 sm:pb-24 bg-white"
+      className="relative z-20 pt-28 pb-14 sm:pt-40 sm:pb-24 bg-[var(--surface)]"
     >
       <div className="container-arvion relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Hero Content & CTAs (as in Reference Photo 1) */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             {/* Small Pill Badge */}
-            <div className="mb-5 sm:mb-6 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 rounded-full bg-[#FFF3E9] border border-[#FFE2CC] text-[#F47721] text-[10px] sm:text-xs font-bold tracking-[0.14em] sm:tracking-widest uppercase">
+            <div className="mb-5 sm:mb-6 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 rounded-full bg-[var(--surface-3)] border border-[var(--border-soft)] text-[#F47721] text-[10px] sm:text-xs font-bold tracking-[0.14em] sm:tracking-widest uppercase">
               <span className="w-2 h-2 rounded-full bg-[#F47721]" />
               <span>{copy.badge}</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="w-full min-w-0 text-[clamp(1.4rem,7.5vw,4.25rem)] font-extrabold text-[#171A22] tracking-tight leading-[1.08] mb-4 sm:mb-5">
+            <h1 className="w-full min-w-0 text-[clamp(1.4rem,7.5vw,4.25rem)] font-extrabold text-[var(--text-primary)] tracking-tight leading-[1.08] mb-4 sm:mb-5">
               {lang === "id" ? "Ide Jadi" : "Ideas Into"}
               <br />
               <RotatingText
@@ -152,12 +152,12 @@ export function HeroSection() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-xs sm:text-sm font-bold tracking-[0.12em] sm:tracking-[0.16em] text-[#171A22] uppercase mb-4">
+            <p className="text-xs sm:text-sm font-bold tracking-[0.12em] sm:tracking-[0.16em] text-[var(--text-primary)] uppercase mb-4">
               {copy.subtitle}
             </p>
 
             {/* Description */}
-            <p className="text-sm sm:text-lg text-[#707581] leading-relaxed max-w-xl mb-8 sm:mb-9">
+            <p className="text-sm sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-xl mb-8 sm:mb-9">
               {copy.description}
             </p>
 
@@ -175,7 +175,7 @@ export function HeroSection() {
               <button
                 onClick={() => handleScrollTo("contact")}
                 suppressHydrationWarning
-                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FFFAF6] border border-[#ECEEF1] hover:border-[#F47721] text-[#171A22] hover:text-[#F47721] font-bold text-sm sm:text-base py-3 px-6 rounded-xl transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--border-strong)] hover:border-[#F47721] text-[var(--text-primary)] hover:text-[#F47721] font-bold text-sm sm:text-base py-3 px-6 rounded-xl transition-all"
               >
                 <span>{copy.secondary}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -183,7 +183,7 @@ export function HeroSection() {
             </div>
 
             {/* Statistics Row */}
-            <div className="w-full pt-7 sm:pt-8 border-t border-[#ECEEF1] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
+            <div className="w-full pt-7 sm:pt-8 border-t border-[var(--border-strong)] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
               {HERO_STATS.map((stat, idx) => (
                 <div key={idx} className="flex flex-col">
                   <CountUp
@@ -193,9 +193,9 @@ export function HeroSection() {
                     minDigits={stat.value.match(/^\d+/)?.[0].length ?? 1}
                     duration={1.6}
                     startWhen={splashComplete}
-                    className="text-2xl min-[380px]:text-3xl sm:text-4xl font-extrabold text-[#171A22] tracking-tight"
+                    className="text-2xl min-[380px]:text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight"
                   />
-                  <span className="text-[11px] sm:text-sm text-[#707581] font-medium mt-1 leading-snug">
+                  <span className="text-[11px] sm:text-sm text-[var(--text-muted)] font-medium mt-1 leading-snug">
                     {stats[idx] ?? stat.label}
                   </span>
                 </div>

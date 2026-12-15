@@ -75,6 +75,37 @@
   --input: #ECEEF1;
   --ring: #F47721;
   --radius: 12px;
+
+  /* Dark mode tokens (light values) */
+  --surface: #FFFFFF;
+  --surface-2: #FFFAF6;
+  --surface-3: #FFF3E9;
+  --surface-4: #F7F9FB;
+  --surface-5: #EAECEF;
+  --border-strong: #ECEEF1;
+  --border-soft: #FFE2CC;
+  --text-primary: #171A22;
+  --text-muted: #707581;
+  --text-muted-2: #596170;
+  --text-muted-3: #4F5662;
+}
+
+.dark {
+  --surface: #202632;
+  --surface-2: #1E2632;
+  --surface-3: #262F3A;
+  --surface-4: #232B37;
+  --surface-5: #2A3240;
+  --border-strong: #2A3240;
+  --border-soft: #262F3A;
+  --text-primary: #F5F7FA;
+  --text-muted: #9AA4B2;
+  --text-muted-2: #9AA4B2;
+  --text-muted-3: #B0BAC6;
+}
+
+html.dark {
+  background-color: #171A22;
 }
 
 @layer base {

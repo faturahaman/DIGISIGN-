@@ -79,7 +79,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-white font-sans text-[#171A22] antialiased selection:bg-[#F47721] selection:text-white"
+        className="min-h-screen bg-[var(--surface)] font-sans text-[var(--text-primary)] antialiased selection:bg-[#F47721] selection:text-white"
       >
         <LanguageProvider>
           <ChatProvider>

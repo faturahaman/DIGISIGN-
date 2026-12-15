@@ -54,10 +54,10 @@ export function WhatsAppButton() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -8, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            className="pointer-events-none rounded-xl border border-[#ECEEF1] bg-white px-3.5 py-2 shadow-md hidden sm:block"
+            className="pointer-events-none rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 shadow-md hidden sm:block"
           >
-            <p className="text-xs font-bold text-[#171A22]">{lang === "id" ? "WhatsApp Kami" : "Chat on WhatsApp"}</p>
-            <p className="text-[11px] text-[#707581]">{lang === "id" ? "Respon cepat 09.00 - 18.00" : "Quick reply 09.00 - 18.00"}</p>
+            <p className="text-xs font-bold text-[var(--text-primary)]">{lang === "id" ? "WhatsApp Kami" : "Chat on WhatsApp"}</p>
+            <p className="text-[11px] text-[var(--text-muted)]">{lang === "id" ? "Respon cepat 09.00 - 18.00" : "Quick reply 09.00 - 18.00"}</p>
           </motion.div>
         )}
       </AnimatePresence>

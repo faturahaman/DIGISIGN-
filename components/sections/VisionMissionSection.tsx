@@ -23,7 +23,7 @@ interface PanelProps {
  */
 function Panel({ index, label, statement, description, points, glow, accent, numeral }: PanelProps) {
   return (
-    <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+    <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-[var(--surface)] shadow-sm">
       {/* The signature glow — a big, saturated blurred blob behind the heading,
           plus a smaller second-colour accent for the two-tone bleed. */}
       <div

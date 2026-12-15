@@ -75,7 +75,7 @@ export function FAQSection() {
                 <li
                   key={item.q}
                   className={cn(
-                    "overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-colors hover:border-amber-200",
+                    "overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-[var(--surface)] shadow-sm transition-colors hover:border-amber-200",
                     mobileHidden && "hidden sm:block"
                   )}
                 >
@@ -141,7 +141,7 @@ export function FAQSection() {
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
                 aria-expanded={showAll}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition-colors hover:border-amber-200 hover:text-amber-600"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-[var(--surface)] px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition-colors hover:border-amber-200 hover:text-amber-600"
               >
                 {showAll ? (
                   t.faq.showLess ?? "Tampilkan lebih sedikit"

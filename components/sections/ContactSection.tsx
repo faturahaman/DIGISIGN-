@@ -191,14 +191,14 @@ export function ContactSection() {
           {/* Right Column: Contact Form matching Reference Photo 6 */}
           <div className="lg:col-span-7">
             {isSubmitted ? (
-              <div className="p-6 sm:p-8 rounded-2xl border border-[#ECEEF1] bg-white text-center">
-                <div className="w-14 h-14 rounded-full bg-[#FFF3E9] text-[#F47721] flex items-center justify-center mx-auto mb-4">
+              <div className="p-6 sm:p-8 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] text-center">
+                <div className="w-14 h-14 rounded-full bg-[var(--surface-3)] text-[#F47721] flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <h3 className="text-xl font-bold text-[#171A22] mb-2">
+                <h3 className="text-xl font-bold text-[var(--text-primary)] mb-2">
                   {copy.submitted}
                 </h3>
-                <p className="text-sm text-[#707581] max-w-md mx-auto mb-6">
+                <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto mb-6">
                   {copy.submittedDesc}
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -210,7 +210,7 @@ export function ContactSection() {
                   </button>
                   <button
                     onClick={() => setIsSubmitted(false)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-white border border-[#ECEEF1] text-[#171A22] font-bold text-sm py-2.5 px-6 rounded-xl transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-[var(--surface)] border border-[var(--border-strong)] text-[var(--text-primary)] font-bold text-sm py-2.5 px-6 rounded-xl transition-all"
                   >
                     <span>{copy.another}</span>
                   </button>
@@ -236,11 +236,11 @@ export function ContactSection() {
                         setFormData({ ...formData, name: e.target.value })
                       }
                       placeholder={copy.namePlaceholder}
-                      className={`w-full px-4 py-3 rounded-xl bg-white border ${
+                      className={`w-full px-4 py-3 rounded-xl bg-[var(--surface)] border ${
                         errors.name
                           ? "border-red-500"
-                          : "border-[#ECEEF1] focus:border-[#F47721]"
-                      } text-sm text-[#171A22] placeholder-slate-400 focus:outline-hidden transition-colors`}
+                          : "border-[var(--border-strong)] focus:border-[#F47721]"
+                      } text-sm text-[var(--text-primary)] placeholder-slate-400 focus:outline-hidden transition-colors`}
                     />
                     {errors.name && (
                       <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
@@ -265,11 +265,11 @@ export function ContactSection() {
                         setFormData({ ...formData, email: e.target.value })
                       }
                       placeholder="you@example.com"
-                      className={`w-full px-4 py-3 rounded-xl bg-white border ${
+                      className={`w-full px-4 py-3 rounded-xl bg-[var(--surface)] border ${
                         errors.email
                           ? "border-red-500"
-                          : "border-[#ECEEF1] focus:border-[#F47721]"
-                      } text-sm text-[#171A22] placeholder-slate-400 focus:outline-hidden transition-colors`}
+                          : "border-[var(--border-strong)] focus:border-[#F47721]"
+                      } text-sm text-[var(--text-primary)] placeholder-slate-400 focus:outline-hidden transition-colors`}
                     />
                     {errors.email && (
                       <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
@@ -295,7 +295,7 @@ export function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, projectType: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#ECEEF1] focus:border-[#F47721] text-sm text-[#171A22] focus:outline-hidden transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border-strong)] focus:border-[#F47721] text-sm text-[var(--text-primary)] focus:outline-hidden transition-colors"
                     >
                       <option>{lang === "id" ? "Pilih layanan" : "Choose a service"}</option>
                       <option>{lang === "id" ? "Desain UI/UX" : "UI/UX Design"}</option>
@@ -320,7 +320,7 @@ export function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, budgetRange: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#ECEEF1] focus:border-[#F47721] text-sm text-[#171A22] focus:outline-hidden transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border-strong)] focus:border-[#F47721] text-sm text-[var(--text-primary)] focus:outline-hidden transition-colors"
                     >
                       <option>{lang === "id" ? "Pilih anggaran" : "Select budget"}</option>
                       <option>&lt; Rp 10.000.000</option>
@@ -348,11 +348,11 @@ export function ContactSection() {
                       setFormData({ ...formData, message: e.target.value })
                     }
                     placeholder={copy.messagePlaceholder}
-                    className={`w-full px-4 py-3 rounded-xl bg-white border ${
+                    className={`w-full px-4 py-3 rounded-xl bg-[var(--surface)] border ${
                       errors.message
                         ? "border-red-500"
-                        : "border-[#ECEEF1] focus:border-[#F47721]"
-                    } text-sm text-[#171A22] placeholder-slate-400 focus:outline-hidden transition-colors resize-y`}
+                        : "border-[var(--border-strong)] focus:border-[#F47721]"
+                    } text-sm text-[var(--text-primary)] placeholder-slate-400 focus:outline-hidden transition-colors resize-y`}
                   />
                   {errors.message && (
                     <p className="text-xs text-red-500 mt-1 flex items-center gap-1">

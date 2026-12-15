@@ -71,7 +71,7 @@ export function CTASection() {
             <motion.a
               href="mailto:digitalidsign@gmail.com"
               whileHover={{ scale: 1.02 }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-slate-200 bg-white px-7 py-3.5 text-base font-bold text-slate-700 shadow-sm transition-all hover:border-amber-300 hover:bg-amber-50/50 hover:text-amber-600 sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-slate-200 bg-[var(--surface)] px-7 py-3.5 text-base font-bold text-slate-700 shadow-sm transition-all hover:border-amber-300 hover:bg-amber-50/50 hover:text-amber-600 sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
             >
               {t.cta.secondaryBtn}
             </motion.a>

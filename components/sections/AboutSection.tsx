@@ -58,7 +58,7 @@ export function AboutSection() {
         };
 
   return (
-    <section id="about" className="py-16 sm:py-24 bg-[#FFFAF6] border-t border-[#ECEEF1]">
+    <section id="about" className="py-16 sm:py-24 bg-[var(--surface-2)] border-t border-[var(--border-strong)]">
       <div className="container-arvion">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left: About Summary */}
@@ -66,10 +66,10 @@ export function AboutSection() {
             <span className="block text-xs font-bold tracking-widest text-[#F47721] uppercase mb-3">
               {copy.label}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#171A22] tracking-tight leading-[1.15] mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-[1.15] mb-4">
               {copy.title}
             </h2>
-            <p className="text-sm sm:text-base text-[#707581] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
               {copy.description}
             </p>
           </div>
@@ -81,20 +81,20 @@ export function AboutSection() {
               return (
                 <div
                   key={idx}
-                  className="arvion-card p-6 flex flex-col justify-between h-full bg-white"
+                  className="arvion-card p-6 flex flex-col justify-between h-full bg-[var(--surface)]"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#FFF3E9] text-[#F47721] flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--surface-3)] text-[#F47721] flex items-center justify-center mb-4">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-[#171A22] mb-2">
+                    <h3 className="text-base font-bold text-[var(--text-primary)] mb-2">
                       {p.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#707581] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                       {p.desc}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-[#ECEEF1] flex items-center justify-between text-xs font-bold text-[#F47721]">
+                  <div className="mt-6 pt-4 border-t border-[var(--border-strong)] flex items-center justify-between text-xs font-bold text-[#F47721]">
                     <span>{copy.pillarLabel} 0{idx + 1}</span>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F47721]" />
                   </div>
