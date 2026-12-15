@@ -112,12 +112,14 @@ export function ContactSection() {
           opacity={0.55}
           relief={1}
           lightAngle={120}
+          quality="low"
           mobileQuality="low"
-          mouseInteraction
+          mouseInteraction={false}
           mobileMouseInteraction={false}
-          swellOnClick
-          dpr={1.5}
+          swellOnClick={false}
+          dpr={0.75}
           mobileDpr={0.75}
+          fps={30}
           mobileFps={30}
           style={gradientWavesStyle}
         />

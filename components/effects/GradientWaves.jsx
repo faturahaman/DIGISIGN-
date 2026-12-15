@@ -271,6 +271,7 @@ function GradientWaves({
   paused = false,
   dpr = 2,
   mobileDpr,
+  fps = 0,
   mobileFps = 0,
   className = '',
   style
@@ -314,6 +315,7 @@ function GradientWaves({
     paused,
     dpr: Math.max(0.5, dpr),
     mobileDpr: mobileDpr == null ? null : Math.max(0.5, mobileDpr),
+    fps: clamp(fps, 0, 60),
     mobileFps: clamp(mobileFps, 0, 60)
   };
   const settingsRef = useRef(settings);
@@ -526,7 +528,8 @@ function GradientWaves({
       state.raf = 0;
       if (!state.visible || document.hidden) return;
       const s = settingsRef.current;
-      const frameInterval = state.mobile && s.mobileFps > 0 ? 1000 / s.mobileFps : 0;
+      const targetFps = state.mobile ? s.mobileFps : s.fps;
+      const frameInterval = targetFps > 0 ? 1000 / targetFps : 0;
       if (frameInterval && state.lastFrame && now - state.lastFrame < frameInterval) {
         state.raf = requestAnimationFrame(tick);
         return;
