@@ -64,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -77,7 +77,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-white font-sans text-[#171A22] antialiased selection:bg-[#F47721] selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-white font-sans text-[#171A22] antialiased selection:bg-[#F47721] selection:text-white"
+      >
         <LanguageProvider>
           <ChatProvider>
             {children}

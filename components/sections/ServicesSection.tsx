@@ -1,16 +1,16 @@
 "use client";
 
-import { LayoutGrid, Command, Smartphone, Pen, Sparkles } from "lucide-react";
+import { PanelsTopLeft, Code2, Smartphone, Palette, Compass } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 const SERVICES_DATA = [
   {
-    icon: LayoutGrid,
+    icon: PanelsTopLeft,
     title: "UI/UX Design",
     description: "Intuitive interfaces and meaningful user experiences.",
   },
   {
-    icon: Command,
+    icon: Code2,
     title: "Web Development",
     description: "Responsive websites built for performance and growth.",
   },
@@ -20,12 +20,12 @@ const SERVICES_DATA = [
     description: "Beautiful, functional mobile experiences.",
   },
   {
-    icon: Pen,
+    icon: Palette,
     title: "Branding & Identity",
     description: "Distinctive visual identities that tell your story.",
   },
   {
-    icon: Sparkles,
+    icon: Compass,
     title: "Creative Strategy",
     description: "Ideas and direction that move brands forward.",
   },

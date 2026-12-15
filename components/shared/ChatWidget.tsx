@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { MessageSquare, X, Send, Sparkles, Bot, User, ArrowUp, PhoneCall } from "lucide-react";
+import { MessageSquare, X, Send, Bot, User, ArrowUp, PhoneCall } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useChat } from "@/lib/ChatContext";
 import { SITE_BRAND } from "@/data/siteContent";
@@ -206,6 +206,7 @@ export function ChatWidget() {
       <div data-lanyard-ignore className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40">
         <motion.button
           onClick={isOpen ? closeChat : openChat}
+          suppressHydrationWarning
           aria-label={isOpen ? (lang === "id" ? "Tutup chat AI" : "Close AI chat") : (lang === "id" ? "Buka chat Asisten Arvion" : "Open Arvion Assistant chat")}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.95 }}
@@ -245,7 +246,6 @@ export function ChatWidget() {
                 <div>
                   <h3 className="text-sm font-bold flex items-center gap-1.5 text-white">
                     <span>Arvion Assistant</span>
-                    <Sparkles className="w-3.5 h-3.5 text-[#FF9B4A]" />
                   </h3>
                   <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />

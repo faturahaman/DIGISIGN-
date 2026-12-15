@@ -23,6 +23,7 @@ function LanguageSwitch({
       <button
         type="button"
         onClick={() => setLanguage("id")}
+        suppressHydrationWarning
         className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
           lang === "id"
             ? "bg-[#FFF3E9] text-[#F47721]"
@@ -35,6 +36,7 @@ function LanguageSwitch({
       <button
         type="button"
         onClick={() => setLanguage("en")}
+        suppressHydrationWarning
         className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
           lang === "en"
             ? "bg-[#FFF3E9] text-[#F47721]"
@@ -199,6 +201,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
+            suppressHydrationWarning
             aria-expanded={isOpen}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             className="p-2 rounded-lg text-[#171A22] hover:bg-[#FFFAF6] border border-[#ECEEF1] transition-colors"

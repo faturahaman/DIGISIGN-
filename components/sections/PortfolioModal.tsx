@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowRight } from "lucide-react";
+import { X, ArrowUpRight, Layers, Briefcase } from "lucide-react";
 import Image from "next/image";
 import { PortfolioItem } from "@/data/portfolioData";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -19,164 +20,225 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
     lang === "id"
       ? {
           startProject: "Mulai Proyek Serupa",
-          close: "Tutup detail proyek",
-          projectStory: "Tentang proyek",
-          projectFocus: "Fokus proyek",
+          close: "Tutup",
+          closeLabel: "Tutup detail proyek",
+          projectStory: "Tentang Proyek",
+          projectFocus: "Fokus & Keahlian",
+          caseStudy: "Studi Kasus",
+          deliverableNote: "Dirancang khusus dengan fokus pada pengalaman pengguna & performa.",
         }
       : {
           startProject: "Start Similar Project",
-          close: "Close project details",
-          projectStory: "About the project",
-          projectFocus: "Project focus",
+          close: "Close",
+          closeLabel: "Close project details",
+          projectStory: "About the Project",
+          projectFocus: "Focus & Capabilities",
+          caseStudy: "Case Study",
+          deliverableNote: "Tailored for intuitive user experience and measurable digital impact.",
         };
 
-  if (!item) return null;
+  // Lock body scroll & support Escape key when modal is open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  const handleStartProject = () => {
+    onClose();
+    requestAnimationFrame(() => {
+      const contactEl = document.getElementById("contact");
+      if (contactEl) {
+        const topOffset = 80;
+        const elementPosition = contactEl.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - topOffset;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth",
+        });
+      }
+    });
+  };
 
   return (
     <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
+      {isOpen && item && (
+        <div
+          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="portfolio-modal-title"
+        >
+          {/* Blurred Backdrop (GPU-composited opacity fade only for smooth 60fps) */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 z-40"
+            className="fixed inset-0 bg-[#171A22]/55 backdrop-blur-md will-change-[opacity]"
+            aria-hidden="true"
           />
 
-          {/* Modal Container */}
+          {/* Modal Card (Bottom sheet on mobile, centered modern dialog on desktop) */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative z-10 w-full max-w-4xl max-h-[92dvh] sm:max-h-[88vh] flex flex-col bg-white rounded-t-3xl sm:rounded-3xl shadow-[0_24px_64px_-12px_rgba(23,26,34,0.28)] border border-[#ECEEF1]/80 overflow-hidden will-change-transform"
           >
-            <div className="relative pointer-events-auto w-full max-w-3xl">
-              {/* Modal Card */}
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="portfolio-modal-title"
-                className="max-h-[88vh] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-2xl sm:rounded-3xl"
-              >
-                {/* Image Container */}
-                <div className="relative aspect-video w-full overflow-hidden bg-[#F0F2F5]">
-                  <motion.div
-                    initial={{ scale: 1.05 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.3 }}
-                    className="w-full h-full relative"
-                  >
-                    <Image
-                      src={item.image}
-                      alt={lang === "id" ? item.titleId : item.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 768px"
-                      priority
-                    />
-                  </motion.div>
-                  <motion.button
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={onClose}
-                    aria-label={copy.close}
-                    className="absolute right-3.5 top-3.5 z-10 rounded-full border border-[#ECEEF1] bg-white/95 p-2 shadow-md backdrop-blur transition-colors hover:bg-white"
-                  >
-                    <X className="h-5 w-5 text-[#171A22]" />
-                  </motion.button>
-                </div>
+            {/* Mobile Drag Indicator Pill */}
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-[#FFFAF6] shrink-0">
+              <span className="w-10 h-1 rounded-full bg-slate-300" />
+            </div>
 
-                {/* Content */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.1, duration: 0.25 }}
-                  className="px-5 py-6 sm:px-9 sm:py-8"
-                >
-                  {/* Category Tag */}
-                  <div className="mb-4 inline-flex items-center rounded-full bg-[#FFF0E4] px-3 py-1">
-                    <span className="text-xs font-semibold text-[#F47721] uppercase tracking-wide">
+            {/* Sticky Close Button */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={copy.closeLabel}
+              className="absolute right-3.5 top-3.5 sm:right-5 sm:top-5 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-[#171A22] hover:text-[#F47721] border border-[#ECEEF1] shadow-md flex items-center justify-center transition-all active:scale-95"
+            >
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+
+            {/* Scrollable Body */}
+            <div className="overflow-y-auto overscroll-contain flex-1">
+              {/* Top Showcase Preview Stage */}
+              <div className="relative bg-gradient-to-b from-[#FFFAF6] to-[#F3F5F8] p-3 sm:p-5 border-b border-[#ECEEF1]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#EAECEF] border border-[#ECEEF1] shadow-sm">
+                  <Image
+                    src={item.image}
+                    alt={lang === "id" ? item.titleId : item.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 860px"
+                    priority
+                  />
+
+                  {/* Subtle bottom vignette for badge legibility */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent" />
+
+                  {/* Floating Category Pill */}
+                  <div className="absolute left-3 bottom-3 sm:left-4 sm:bottom-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 shadow-sm border border-[#ECEEF1]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F47721]" />
+                    <span className="text-[11px] sm:text-xs font-bold text-[#171A22] tracking-wide uppercase">
                       {lang === "id" ? item.categoryId : item.category}
                     </span>
                   </div>
+                </div>
+              </div>
 
-                  {/* Title */}
+              {/* Content Section */}
+              <div className="p-5 sm:p-8">
+                {/* Title & Lead Description */}
+                <div className="mb-6 sm:mb-7">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#F47721] mb-2">
+                    <Briefcase className="w-3.5 h-3.5" />
+                    <span>{copy.caseStudy}</span>
+                  </div>
+
                   <h2
                     id="portfolio-modal-title"
-                    className="mb-3 max-w-3xl text-2xl font-extrabold leading-tight text-[#171A22] sm:text-4xl"
+                    className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#171A22] tracking-tight leading-tight mb-3"
                   >
                     {lang === "id" ? item.titleId : item.title}
                   </h2>
 
-                  {/* Description */}
-                  <p className="mb-7 max-w-3xl text-base leading-7 text-[#596170] sm:text-lg sm:leading-8">
+                  <p className="text-sm sm:text-base text-[#596170] leading-relaxed max-w-3xl">
                     {lang === "id" ? item.descriptionId : item.description}
                   </p>
+                </div>
 
-                  {/* Details */}
+                {/* Structured Responsive Info Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 mb-7">
+                  {/* Left: Project Story / Details */}
                   {item.details && (
-                    <section className="mb-7 border-t border-[#ECEEF1] pt-5">
-                      <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-[#171A22]">
-                        {copy.projectStory}
-                      </h3>
-                      <p className="max-w-3xl text-sm leading-7 text-[#707581] sm:text-base sm:leading-8">
+                    <div className="md:col-span-7 rounded-2xl border border-[#ECEEF1] bg-white p-4 sm:p-5">
+                      <div className="flex items-center gap-2 mb-2.5">
+                        <span className="w-1 h-4 rounded-full bg-[#F47721]" />
+                        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#171A22]">
+                          {copy.projectStory}
+                        </h3>
+                      </div>
+                      <p className="text-sm text-[#707581] leading-relaxed">
                         {lang === "id" ? item.detailsId : item.details}
                       </p>
-                    </section>
+                    </div>
                   )}
 
-                  {/* Tags */}
-                  <div className="mb-7 border-t border-[#ECEEF1] pt-5">
-                    <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-[#171A22]">
-                      {copy.projectFocus}
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {(lang === "id" ? item.tagsId : item.tags).map((tag, idx) => (
-                        <motion.span
-                          key={tag}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 0.12 + idx * 0.04, duration: 0.2 }}
-                          className="rounded-full border border-[#ECEEF1] bg-[#F7F9FB] px-3 py-1.5 text-xs font-medium text-[#4F5662]"
-                        >
-                          {tag}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
+                  {/* Right: Focus & Tags Card */}
+                  <div
+                    className={`${
+                      item.details ? "md:col-span-5" : "md:col-span-12"
+                    } rounded-2xl border border-[#FFE2CC]/80 bg-[#FFFAF6] p-4 sm:p-5 flex flex-col justify-between`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <Layers className="w-4 h-4 text-[#F47721]" />
+                        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#171A22]">
+                          {copy.projectFocus}
+                        </h3>
+                      </div>
 
-                  {/* CTA Button */}
-                  <motion.button
-                    whileHover={{ x: 2 }}
-                    onClick={() => {
-                      onClose();
-                      const contactEl = document.getElementById("contact");
-                      if (contactEl) {
-                        const topOffset = 80;
-                        const elementPosition = contactEl.getBoundingClientRect().top;
-                        const offsetPosition =
-                          elementPosition + window.pageYOffset - topOffset;
-                        window.scrollTo({
-                          top: offsetPosition,
-                          behavior: "smooth",
-                        });
-                      }
-                    }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F47721] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#e06512]"
+                      <div className="flex flex-wrap gap-2">
+                        {(lang === "id" ? item.tagsId : item.tags).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-xl border border-[#ECEEF1] bg-white px-3 py-1.5 text-xs font-semibold text-[#171A22] shadow-2xs"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <p className="text-[11px] text-[#707581] mt-4 pt-3 border-t border-[#FFE2CC]/60 leading-relaxed">
+                      {copy.deliverableNote}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Bottom Action Footer (Ergonomic on Mobile & Clean on Desktop) */}
+                <div className="pt-5 border-t border-[#ECEEF1] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="sm:hidden w-full py-3 px-5 rounded-xl border border-[#ECEEF1] bg-white text-sm font-bold text-[#707581] hover:text-[#171A22] transition-colors"
+                  >
+                    {copy.close}
+                  </button>
+
+                  <p className="hidden sm:block text-xs text-[#707581]">
+                    Arvion Creative · Digital Product &amp; Brand Studio
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={handleStartProject}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#F47721] hover:bg-[#e06512] px-6 py-3 sm:py-3 text-sm sm:text-base font-bold text-white shadow-sm hover:shadow-md transition-all active:scale-[0.98]"
                   >
                     <span>{copy.startProject}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </motion.button>
-                </motion.div>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
-
             </div>
           </motion.div>
-        </>
+        </div>
       )}
     </AnimatePresence>
   );

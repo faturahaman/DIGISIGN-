@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, Globe, Sparkles, ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { Mail, Phone, Globe, CalendarCheck, ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
 import { SITE_BRAND } from "@/data/siteContent";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import GradientWaves from "@/components/effects/GradientWaves";
@@ -178,7 +178,7 @@ export function ContactSection() {
             {/* Item 4: Status */}
             <div className="flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl border border-white/15 bg-white/10 flex items-center justify-center text-[#F47721] shrink-0">
-                <Sparkles className="w-5 h-5" />
+                <CalendarCheck className="w-5 h-5" />
               </div>
               <span className="text-sm sm:text-base font-semibold text-white leading-snug">
                 Available for new projects
@@ -228,6 +228,7 @@ export function ContactSection() {
                     <input
                       type="text"
                       id="name"
+                      suppressHydrationWarning
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
@@ -256,6 +257,7 @@ export function ContactSection() {
                     <input
                       type="email"
                       id="email"
+                      suppressHydrationWarning
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
@@ -286,6 +288,7 @@ export function ContactSection() {
                     </label>
                     <select
                       id="projectType"
+                      suppressHydrationWarning
                       value={formData.projectType}
                       onChange={(e) =>
                         setFormData({ ...formData, projectType: e.target.value })
@@ -310,6 +313,7 @@ export function ContactSection() {
                     </label>
                     <select
                       id="budgetRange"
+                      suppressHydrationWarning
                       value={formData.budgetRange}
                       onChange={(e) =>
                         setFormData({ ...formData, budgetRange: e.target.value })
@@ -336,6 +340,7 @@ export function ContactSection() {
                   <textarea
                     id="message"
                     rows={4}
+                    suppressHydrationWarning
                     value={formData.message}
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
@@ -358,6 +363,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
+                  suppressHydrationWarning
                   className="w-full inline-flex items-center justify-center gap-1.5 bg-[#F47721] hover:bg-[#e06512] text-white font-bold text-base py-3.5 px-8 rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50"
                 >
                   <span>{isSubmitting ? copy.sending : copy.send}</span>

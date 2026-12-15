@@ -182,6 +182,7 @@ export function SplashScreen() {
           <button
             type="button"
             onClick={closeSplash}
+            suppressHydrationWarning
             className="absolute right-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#ECEEF1] bg-white/80 px-3 py-1.5 text-[11px] font-bold text-[#707581] backdrop-blur-sm transition-colors hover:border-[#F47721] hover:text-[#F47721] sm:right-8 sm:top-8"
           >
             <span>Lewati</span>

@@ -147,6 +147,7 @@ export function HeroSection() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto mb-10 sm:mb-12">
               <button
                 onClick={() => handleScrollTo("projects")}
+                suppressHydrationWarning
                 className="inline-flex items-center justify-center gap-2 bg-[#F47721] hover:bg-[#e06512] text-white font-bold text-sm sm:text-base py-3 px-6 rounded-xl transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
               >
                 <span>{copy.primary}</span>
@@ -155,6 +156,7 @@ export function HeroSection() {
 
               <button
                 onClick={() => handleScrollTo("contact")}
+                suppressHydrationWarning
                 className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FFFAF6] border border-[#ECEEF1] hover:border-[#F47721] text-[#171A22] hover:text-[#F47721] font-bold text-sm sm:text-base py-3 px-6 rounded-xl transition-all"
               >
                 <span>{copy.secondary}</span>

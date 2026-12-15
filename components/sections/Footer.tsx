@@ -69,8 +69,9 @@ export function Footer() {
             <ul className="space-y-3">
               {[
                 { label: lang === "id" ? "Beranda" : "Home", id: "home" },
-                { label: lang === "id" ? "Layanan" : "Services", id: "services" },
+                { label: lang === "id" ? "Tentang" : "About", id: "about" },
                 { label: lang === "id" ? "Proyek" : "Projects", id: "projects" },
+                { label: lang === "id" ? "Layanan" : "Services", id: "services" },
                 { label: lang === "id" ? "Proses Kami" : "Our Process", id: "process" },
                 { label: lang === "id" ? "Kontak" : "Contact", id: "contact" },
               ].map((item) => (
@@ -134,6 +135,7 @@ export function Footer() {
                 <input
                   type="email"
                   value={email}
+                  suppressHydrationWarning
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={lang === "id" ? "Alamat email Anda" : "Your email address"}
                   className="w-full bg-white text-[#171A22] placeholder-slate-400 text-sm pl-4 pr-14 py-3 rounded-xl focus:outline-hidden"
@@ -141,6 +143,7 @@ export function Footer() {
                 />
                 <button
                   type="submit"
+                  suppressHydrationWarning
                   aria-label={lang === "id" ? "Berlangganan" : "Subscribe"}
                   className="absolute right-1 top-1 bottom-1 px-3.5 bg-[#F47721] hover:bg-[#e06512] text-white rounded-lg flex items-center justify-center transition-colors"
                 >
