@@ -98,7 +98,7 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative z-10 w-full max-w-4xl max-h-[92dvh] sm:max-h-[88vh] flex flex-col bg-[var(--surface)] rounded-t-3xl sm:rounded-3xl shadow-[0_24px_64px_-12px_rgba(23,26,34,0.28)] border border-[var(--border-strong)]/80 overflow-hidden will-change-transform"
+            className="relative z-10 w-full max-w-4xl max-h-[92dvh] sm:max-h-[88vh] flex flex-col bg-[var(--surface)] rounded-t-3xl sm:rounded-3xl shadow-[0_24px_64px_-12px_rgba(23,26,34,0.28)] border border-[#ECEEF1]/80 overflow-hidden will-change-transform"
           >
             {/* Mobile Drag Indicator Pill */}
             <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-[var(--surface-2)] shrink-0">
@@ -184,7 +184,7 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
                   <div
                     className={`${
                       item.details ? "md:col-span-5" : "md:col-span-12"
-                    } rounded-2xl border border-[var(--border-soft)]/80 bg-[var(--surface-2)] p-4 sm:p-5 flex flex-col justify-between`}
+                    } rounded-2xl border border-[#FFE2CC]/80 bg-[var(--surface-2)] p-4 sm:p-5 flex flex-col justify-between`}
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-3">
@@ -206,7 +206,7 @@ export function PortfolioModal({ item, isOpen, onClose }: PortfolioModalProps) {
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-[var(--text-muted)] mt-4 pt-3 border-t border-[var(--border-soft)]/60 leading-relaxed">
+                    <p className="text-[11px] text-[var(--text-muted)] mt-4 pt-3 border-t border-[#FFE2CC]/60 leading-relaxed">
                       {copy.deliverableNote}
                     </p>
                   </div>

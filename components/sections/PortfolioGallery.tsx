@@ -53,7 +53,7 @@ export function PortfolioGallery() {
             >
               {/* Preview Stage */}
               <div className="p-3 sm:p-4 bg-gradient-to-b from-[#FFFAF6] to-[#F5F7FA] border-b border-[var(--border-strong)]">
-                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[var(--surface-5)] border border-[var(--border-strong)]/80">
+                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[var(--surface-5)] border border-[#ECEEF1]/80">
                   <Image
                     src={item.image}
                     alt={title}
