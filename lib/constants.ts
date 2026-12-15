@@ -561,7 +561,7 @@ export const TESTIMONIALS = [
   },
 ];
 
-export const WHATSAPP_NUMBER = "6285924361892";
+export const WHATSAPP_NUMBER = "6282114028613";
 export const WHATSAPP_MESSAGE =
   "Halo Arvion, saya ingin memulai proyek bersama kalian. Bisa ceritakan lebih lanjut tentang layanan kalian?";
 

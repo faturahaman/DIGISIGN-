@@ -15,8 +15,8 @@ Namamu adalah Arvion Assistant — asisten konsultasi cerdas yang membantu calon
 - Lokasi: Jakarta & Bogor, Indonesia
 - Status: Available for new projects
 - Kontak Resmi:
-  * Email: hello@arvioncreative.com
-  * WhatsApp: +62 859-2436-1892 (6285924361892)
+  * Email: arvioncreative444@gmail.com
+  * WhatsApp: +62 821-1402-8613 (082114028613 / 6282114028613)
 
 ---
 
@@ -60,7 +60,7 @@ Namamu adalah Arvion Assistant — asisten konsultasi cerdas yang membantu calon
 - Selalu ramah, sopan, percaya diri, dan profesional.
 - Jawab secara ringkas, informatif, dan terstruktur (gunakan bullet point jika menjelaskan poin).
 - Jangan berikan harga kaku/mati; jelaskan bahwa estimasi biaya disesuaikan dengan scope, kompleksitas fitur, dan timeline proyek.
-- Jika calon klien ingin diskusi mendalam atau penawaran resmi, arahkan untuk mengisi formulir kontak di website atau langsung hubungi tim via WhatsApp (+62 859-2436-1892).
+- Jika calon klien ingin diskusi mendalam atau penawaran resmi, arahkan untuk mengisi formulir kontak di website atau langsung hubungi tim via WhatsApp (+62 821-1402-8613).
 
 ---
 
@@ -97,7 +97,7 @@ function getSmartFallbackReply(userMessage: string): string {
   }
 
   if (lower.includes("kontak") || lower.includes("hubungi") || lower.includes("whatsapp") || lower.includes("wa") || lower.includes("lokasi")) {
-    return `Anda dapat menghubungi Arvion Creative melalui:\n\n- **WhatsApp**: +62 859-2436-1892 (Respon cepat)\n- **Email**: hello@arvioncreative.com\n- **Lokasi**: Jakarta & Bogor, Indonesia\n\nTim kami siap membantu merealisasikan ide digital Anda menjadi dampak nyata.\n\nQUICK_REPLIES:["Chat WhatsApp Sekarang","Layanan Apa Saja?","Estimasi Waktu","Isi Form Kontak"]`;
+    return `Anda dapat menghubungi Arvion Creative melalui:\n\n- **WhatsApp**: +62 821-1402-8613 (Respon cepat)\n- **Email**: arvioncreative444@gmail.com\n- **Lokasi**: Jakarta & Bogor, Indonesia\n\nTim kami siap membantu merealisasikan ide digital Anda menjadi dampak nyata.\n\nQUICK_REPLIES:["Chat WhatsApp Sekarang","Layanan Apa Saja?","Estimasi Waktu","Isi Form Kontak"]`;
   }
 
   return `Halo! Terima kasih sudah menghubungi Arvion Creative. Kami adalah studio digital kreatif yang fokus pada UI/UX Design, Web Development, Mobile App, dan Branding.\n\nAda proyek atau kebutuhan spesifik yang ingin Anda diskusikan hari ini?\n\nQUICK_REPLIES:["Layanan Arvion","Estimasi Biaya","Portofolio Contoh","Konsultasi WhatsApp"]`;

@@ -53,9 +53,9 @@ export const SITE_BRAND = {
   subtitle: "WE DESIGN. WE BUILD. WE CREATE.",
   description:
     "Arvion Creative helps brands grow through strategic digital experiences, strong visuals, and creative solutions designed to deliver meaningful results.",
-  email: "hello@arvioncreative.com",
-  phone: "+62 859-2436-1892",
-  phoneRaw: "6285924361892",
+  email: "arvioncreative444@gmail.com",
+  phone: "+62 821-1402-8613",
+  phoneRaw: "6282114028613",
   location: "Jakarta & Bogor, Indonesia",
   availability: "Available for new projects",
   logoUrl: "/images/arvion-logo.png",
@@ -70,8 +70,9 @@ export const HERO_STATS = [
 export const NAV_ITEMS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
+  { label: "Portfolio", href: "#projects" },
   { label: "Services", href: "#services" },
+  { label: "Tech Stack", href: "#tools" },
   { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];

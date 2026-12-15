@@ -3,9 +3,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { SkipForward } from "lucide-react";
+import { SPLASH_COMPLETE_EVENT } from "@/components/shared/splashEvents";
 
 export function SplashScreen() {
   const [visible, setVisible] = useState(true);
+  const handleExitComplete = () => {
+    window.dispatchEvent(new Event(SPLASH_COMPLETE_EVENT));
+  };
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -27,7 +31,7 @@ export function SplashScreen() {
   };
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={handleExitComplete}>
       {visible && (
         <motion.div
           role="dialog"
@@ -76,24 +80,15 @@ export function SplashScreen() {
           </motion.div>
 
           <div
-            className="absolute grid gap-2 opacity-70"
+            className="absolute h-[22px] w-[28px] opacity-70"
             style={{
               left: "clamp(28px, 7vw, 88px)",
               top: "19%",
-              gridTemplateColumns: "repeat(5, 5px)",
+              backgroundImage: "radial-gradient(circle, #B3B7C0 2px, transparent 2px)",
+              backgroundSize: "6px 6px",
             }}
             aria-hidden="true"
-          >
-            {Array.from({ length: 20 }).map((_, index) => (
-              <motion.span
-                key={index}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.35, delay: 0.7 + index * 0.025 }}
-                className="h-1 w-1 rounded-full bg-[#B3B7C0]"
-              />
-            ))}
-          </div>
+          />
 
           <div className="absolute inset-0 flex items-center justify-center px-5 sm:px-8">
             <div className="w-full max-w-[940px] -translate-y-[2%]">
@@ -106,8 +101,8 @@ export function SplashScreen() {
                 <motion.img
                   src="/splash/logo-mark.png"
                   alt="Arvion logo"
-                  initial={{ clipPath: "inset(0 100% 0 0)", x: -35, opacity: 0, scale: 0.92 }}
-                  animate={{ clipPath: "inset(0 0% 0 0)", x: 0, opacity: 1, scale: 1 }}
+                  initial={{ x: -35, opacity: 0, scale: 0.92 }}
+                  animate={{ x: 0, opacity: 1, scale: 1 }}
                   transition={{ duration: 0.9, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
                   className="h-[72px] w-auto object-contain sm:h-[120px] lg:h-[150px]"
                 />
@@ -115,16 +110,16 @@ export function SplashScreen() {
                   <motion.img
                     src="/splash/logo-word.png"
                     alt="Arvion"
-                    initial={{ clipPath: "inset(0 100% 0 0)", x: -55, opacity: 0 }}
-                    animate={{ clipPath: "inset(0 0% 0 0)", x: 0, opacity: 1 }}
+                    initial={{ x: -55, opacity: 0, scaleX: 0.94 }}
+                    animate={{ x: 0, opacity: 1, scaleX: 1 }}
                     transition={{ duration: 1.05, delay: 1.15, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-10 w-auto object-contain sm:h-[62px] lg:h-[78px]"
+                    className="h-10 w-auto origin-left object-contain sm:h-[62px] lg:h-[78px]"
                   />
                   <motion.img
                     src="/splash/logo-creative.png"
                     alt="Creative"
-                    initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0, scaleX: 0.88 }}
-                    animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1, scaleX: 1 }}
+                    initial={{ opacity: 0, scaleX: 0.88 }}
+                    animate={{ opacity: 1, scaleX: 1 }}
                     transition={{ duration: 0.75, delay: 1.65, ease: [0.16, 1, 0.3, 1] }}
                     className="mt-1 h-3 w-auto object-contain origin-left sm:mt-1.5 sm:h-5 lg:h-6"
                   />
@@ -144,8 +139,8 @@ export function SplashScreen() {
                     className="h-[3px] w-6 origin-right bg-[#F47721] sm:w-16"
                   />
                   <motion.h1
-                    initial={{ y: 45, opacity: 0, filter: "blur(8px)" }}
-                    animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                    initial={{ y: 45, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.75, delay: 2.15, ease: [0.16, 1, 0.3, 1] }}
                     className="text-center text-[clamp(1.6rem,6.5vw,3.5rem)] font-extrabold leading-tight tracking-tight text-[#171A22]"
                   >
@@ -160,8 +155,8 @@ export function SplashScreen() {
                 </div>
 
                 <motion.p
-                  initial={{ y: 20, opacity: 0, filter: "blur(6px)" }}
-                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.65, delay: 2.55 }}
                   className="mx-auto mt-3 max-w-[320px] px-2 text-center text-[clamp(0.75rem,2vw,1.25rem)] leading-relaxed text-[#707581] sm:mt-4 sm:max-w-none"
                 >

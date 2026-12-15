@@ -50,7 +50,7 @@ export function ToolsSection() {
           version: "Version Control",
         };
   return (
-    <section className="py-16 sm:py-20 bg-white border-t border-[#ECEEF1]">
+    <section id="tools" className="py-16 sm:py-20 bg-white border-t border-[#ECEEF1]">
       <div className="container-arvion">
         {/* Section Header matching Reference Photo 3 */}
         <div className="mb-10">

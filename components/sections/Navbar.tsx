@@ -68,30 +68,43 @@ export function Navbar() {
 
   useEffect(() => {
     const ids = NAV_ITEMS.map((item) => item.href.replace("#", ""));
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
 
-    if (elements.length === 0) return;
+    const updateActiveSection = () => {
+      const headerEl = document.querySelector("header");
+      const offset = (headerEl?.offsetHeight ?? 88) + 48;
+      const scrollY = window.scrollY;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries.filter((entry) => entry.isIntersecting);
-        if (visibleEntries.length > 0) {
-          visibleEntries.sort(
-            (a, b) => b.intersectionRatio - a.intersectionRatio
-          );
-          setActiveSection(visibleEntries[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-80px 0px -40% 0px",
-        threshold: [0.1, 0.3, 0.6],
+      if (scrollY < 80) {
+        setActiveSection("home");
+        return;
       }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      let current = ids[0] ?? "home";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= offset) {
+          current = id;
+        }
+      }
+
+      // If scrolled to the very bottom, highlight Contact
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 24) {
+        current = ids[ids.length - 1] ?? current;
+      }
+
+      setActiveSection(current);
+    };
+
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection, { passive: true });
+    updateActiveSection();
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -107,9 +120,15 @@ export function Navbar() {
     e.preventDefault();
     setIsOpen(false);
     const id = href.replace("#", "");
+    if (id === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveSection("home");
+      return;
+    }
     const target = document.getElementById(id);
     if (target) {
-      const topOffset = 80;
+      const headerEl = document.querySelector("header");
+      const topOffset = headerEl?.offsetHeight ?? 88;
       const elementPosition = target.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - topOffset;
 
@@ -124,8 +143,9 @@ export function Navbar() {
   const navLabels: Record<string, string> = {
     "#home": t.nav.home,
     "#about": lang === "id" ? "Tentang" : "About",
+    "#projects": lang === "id" ? "Portofolio" : "Portfolio",
     "#services": t.nav.services,
-    "#projects": lang === "id" ? "Proyek" : "Projects",
+    "#tools": lang === "id" ? "Teknologi" : "Tech Stack",
     "#process": lang === "id" ? "Proses" : "Process",
     "#contact": t.nav.contact,
   };
@@ -160,7 +180,7 @@ export function Navbar() {
 
         {/* Center Navigation Links (Clean plain text as shown in reference photo 1) */}
         <nav
-          className="hidden md:flex items-center gap-7 lg:gap-9"
+          className="hidden lg:flex items-center gap-6 xl:gap-8"
           aria-label="Main Navigation"
         >
           {NAV_ITEMS.map((item) => {
@@ -183,7 +203,7 @@ export function Navbar() {
         </nav>
 
         {/* Right CTA Button (Orange rounded-xl as in photo 1) */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <LanguageSwitch lang={lang} setLanguage={setLanguage} />
           <a
             href="#contact"
@@ -196,7 +216,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile Controls: language switch + hamburger grouped on the right */}
-        <div className="md:hidden flex items-center gap-2 shrink-0">
+        <div className="lg:hidden flex items-center gap-2 shrink-0">
           <LanguageSwitch lang={lang} setLanguage={setLanguage} />
           <button
             type="button"
@@ -213,7 +233,7 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {isOpen && (
-        <div className="md:hidden border-b border-[#ECEEF1] bg-white px-4 py-4 shadow-lg animate-in slide-in-from-top-4 duration-200 max-h-[calc(100dvh-72px)] overflow-y-auto">
+        <div className="lg:hidden border-b border-[#ECEEF1] bg-white px-4 py-4 shadow-lg animate-in slide-in-from-top-4 duration-200 max-h-[calc(100dvh-72px)] overflow-y-auto">
           <nav className="flex flex-col space-y-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.href.replace("#", "");

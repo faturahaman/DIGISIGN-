@@ -6,6 +6,8 @@ import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { HERO_STATS } from "@/data/siteContent";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import RotatingText from "@/components/shared/RotatingText";
+import CountUp from "@/components/shared/CountUp";
+import { SPLASH_COMPLETE_EVENT } from "@/components/shared/splashEvents";
 import "@/components/shared/RotatingText.css";
 
 const Lanyard = dynamic(
@@ -32,6 +34,8 @@ export function HeroSection() {
   const rightColRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const [anchorRatio, setAnchorRatio] = useState(0.73);
+  const [splashComplete, setSplashComplete] = useState(false);
+  const [lanyardReady, setLanyardReady] = useState(false);
 
   useEffect(() => {
     if (!isDesktop) return;
@@ -55,6 +59,20 @@ export function HeroSection() {
       window.removeEventListener("resize", updateAnchor);
     };
   }, [isDesktop]);
+
+  useEffect(() => {
+    let lanyardTimeout: number | undefined;
+    const handleSplashComplete = () => {
+      setSplashComplete(true);
+      lanyardTimeout = window.setTimeout(() => setLanyardReady(true), 800);
+    };
+
+    window.addEventListener(SPLASH_COMPLETE_EVENT, handleSplashComplete, { once: true });
+    return () => {
+      window.removeEventListener(SPLASH_COMPLETE_EVENT, handleSplashComplete);
+      if (lanyardTimeout !== undefined) window.clearTimeout(lanyardTimeout);
+    };
+  }, []);
   const copy =
     lang === "id"
       ? {
@@ -124,11 +142,11 @@ export function HeroSection() {
                 staggerFrom="first"
                 splitBy="words"
                 loop={true}
-                auto={true}
                 highlight={true}
                 highlightColor="#F47721"
                 mainClassName="ml-0"
                 elementLevelClassName="inline-block"
+                auto={splashComplete}
                 style={{ color: "#ffffff" }}
               />
             </h1>
@@ -168,9 +186,15 @@ export function HeroSection() {
             <div className="w-full pt-7 sm:pt-8 border-t border-[#ECEEF1] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
               {HERO_STATS.map((stat, idx) => (
                 <div key={idx} className="flex flex-col">
-                  <span className="text-2xl min-[380px]:text-3xl sm:text-4xl font-extrabold text-[#171A22] tracking-tight">
-                    {stat.value}
-                  </span>
+                  <CountUp
+                    from={0}
+                    to={Number.parseInt(stat.value, 10)}
+                    suffix={stat.value.replace(/^\d+/, "")}
+                    minDigits={stat.value.match(/^\d+/)?.[0].length ?? 1}
+                    duration={1.6}
+                    startWhen={splashComplete}
+                    className="text-2xl min-[380px]:text-3xl sm:text-4xl font-extrabold text-[#171A22] tracking-tight"
+                  />
                   <span className="text-[11px] sm:text-sm text-[#707581] font-medium mt-1 leading-snug">
                     {stats[idx] ?? stat.label}
                   </span>
@@ -189,7 +213,7 @@ export function HeroSection() {
       </div>
 
       {/* Full-width Lanyard overlay so dragging across hero text never clips */}
-      {isDesktop && (
+      {isDesktop && lanyardReady && (
         <div
           ref={overlayRef}
           className="pointer-events-none hidden lg:block absolute inset-x-0 top-0 h-[calc(100%+180px)] z-30"

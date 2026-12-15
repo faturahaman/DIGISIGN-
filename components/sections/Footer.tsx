@@ -70,8 +70,9 @@ export function Footer() {
               {[
                 { label: lang === "id" ? "Beranda" : "Home", id: "home" },
                 { label: lang === "id" ? "Tentang" : "About", id: "about" },
-                { label: lang === "id" ? "Proyek" : "Projects", id: "projects" },
+                { label: lang === "id" ? "Portofolio" : "Portfolio", id: "projects" },
                 { label: lang === "id" ? "Layanan" : "Services", id: "services" },
+                { label: lang === "id" ? "Teknologi" : "Tech Stack", id: "tools" },
                 { label: lang === "id" ? "Proses Kami" : "Our Process", id: "process" },
                 { label: lang === "id" ? "Kontak" : "Contact", id: "contact" },
               ].map((item) => (

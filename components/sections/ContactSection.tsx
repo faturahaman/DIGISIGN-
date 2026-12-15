@@ -28,7 +28,7 @@ export function ContactSection() {
           submittedDesc: "Terima kasih telah menghubungi Arvion Creative. Tim kami akan segera merespons pesan Anda.",
           wa: "Lanjut via WhatsApp",
           another: "Kirim Pesan Lain",
-          prototype: "Formulir prototipe — belum terhubung ke backend.",
+          prototype: "Formulir prototipe belum terhubung ke backend.",
         }
       : {
           title: "Let's Create Something Great",
@@ -46,7 +46,7 @@ export function ContactSection() {
           submittedDesc: "Thank you for contacting Arvion Creative. Our team will respond to your message soon.",
           wa: "Continue via WhatsApp",
           another: "Send Another Message",
-          prototype: "Prototype form — not yet connected to a backend.",
+          prototype: "Prototype form not yet connected to a backend.",
         };
   const [formData, setFormData] = useState({
     name: "",
