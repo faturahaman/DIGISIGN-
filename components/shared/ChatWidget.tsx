@@ -275,7 +275,7 @@ export function ChatWidget() {
             </div>
 
             {/* Messages Content */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#FFFAF6]/60">
+            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[var(--surface-2)]">
               {messages.map((msg, index) => {
                 const isUser = msg.role === "user";
                 return (

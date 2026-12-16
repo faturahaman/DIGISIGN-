@@ -42,16 +42,22 @@ function CountUp({
       return;
     }
 
-    element.textContent = format(from);
+    let currentText = format(from);
+    element.textContent = currentText;
+    const renderValue = (value: number) => {
+      const nextText = format(value);
+      if (nextText === currentText) return;
+      currentText = nextText;
+      element.textContent = nextText;
+    };
+
     const controls = animate(from, to, {
       duration,
       delay,
       ease: easeOut,
-      onUpdate: (value) => {
-        element.textContent = format(value);
-      },
+      onUpdate: renderValue,
       onComplete: () => {
-        element.textContent = finalText;
+        renderValue(to);
       },
     });
 

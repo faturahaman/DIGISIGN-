@@ -35,7 +35,6 @@ export function HeroSection() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const [anchorRatio, setAnchorRatio] = useState(0.73);
   const [splashComplete, setSplashComplete] = useState(false);
-  const [lanyardReady, setLanyardReady] = useState(false);
 
   useEffect(() => {
     if (!isDesktop) return;
@@ -61,16 +60,13 @@ export function HeroSection() {
   }, [isDesktop]);
 
   useEffect(() => {
-    let lanyardTimeout: number | undefined;
     const handleSplashComplete = () => {
       setSplashComplete(true);
-      lanyardTimeout = window.setTimeout(() => setLanyardReady(true), 800);
     };
 
     window.addEventListener(SPLASH_COMPLETE_EVENT, handleSplashComplete, { once: true });
     return () => {
       window.removeEventListener(SPLASH_COMPLETE_EVENT, handleSplashComplete);
-      if (lanyardTimeout !== undefined) window.clearTimeout(lanyardTimeout);
     };
   }, []);
   const copy =
@@ -213,7 +209,7 @@ export function HeroSection() {
       </div>
 
       {/* Full-width Lanyard overlay so dragging across hero text never clips */}
-      {isDesktop && lanyardReady && (
+      {isDesktop && splashComplete && (
         <div
           ref={overlayRef}
           className="pointer-events-none hidden lg:block absolute inset-x-0 top-0 h-[calc(100%+180px)] z-30"
@@ -227,6 +223,7 @@ export function HeroSection() {
             size={0.39}
             strapLength={0.46}
             elasticity={0.45}
+            breeze={0}
             passthrough
           />
         </div>

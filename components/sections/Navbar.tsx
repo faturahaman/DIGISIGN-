@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_ITEMS, SITE_BRAND } from "@/data/siteContent";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 
 function LanguageSwitch({
   lang,
@@ -154,8 +155,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-[var(--border-strong)] shadow-xs py-2.5 sm:py-3.5"
-          : "bg-white/80 backdrop-blur-xs py-3.5 sm:py-5 border-b border-transparent"
+          ? "bg-[color-mix(in_srgb,var(--surface)_95%,transparent)] backdrop-blur-md border-b border-[var(--border-strong)] shadow-xs py-2.5 sm:py-3.5"
+            : "bg-[color-mix(in_srgb,var(--surface)_80%,transparent)] backdrop-blur-xs py-3.5 sm:py-5 border-b border-transparent"
       }`}
     >
       <div className="container-arvion flex items-center justify-between gap-3">
@@ -205,6 +206,10 @@ export function Navbar() {
         {/* Right CTA Button (Orange rounded-xl as in photo 1) */}
         <div className="hidden lg:flex items-center gap-3">
           <LanguageSwitch lang={lang} setLanguage={setLanguage} />
+          <AnimatedThemeToggler
+            className="h-9 w-9 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center transition-colors hover:text-[#F47721]"
+            variant="circle"
+          />
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, "#contact")}
@@ -218,6 +223,10 @@ export function Navbar() {
         {/* Mobile Controls: language switch + hamburger grouped on the right */}
         <div className="lg:hidden flex items-center gap-2 shrink-0">
           <LanguageSwitch lang={lang} setLanguage={setLanguage} />
+          <AnimatedThemeToggler
+            className="h-9 w-9 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center transition-colors hover:text-[#F47721]"
+            variant="circle"
+          />
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
